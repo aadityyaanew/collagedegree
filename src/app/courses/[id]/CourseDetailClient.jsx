@@ -11,6 +11,10 @@ import {
   Layers,
   Clock,
   Laptop,
+  ShieldCheck,
+  CheckCircle2,
+  ClipboardCheck,
+  GraduationCap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -92,6 +96,7 @@ export default function CourseDetailClient({
   const sections = useMemo(() => {
     const base = [
       { id: "overview", label: "Overview" },
+      { id: "online-details", label: "Online Degree Details" },
       { id: "subjects-specializations", label: "Subjects & Specializations" },
       { id: "careers", label: "Career Paths" },
     ];
@@ -331,6 +336,141 @@ export default function CourseDetailClient({
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {course.description}
               </p>
+
+              {course.highlights && course.highlights.length > 0 && (
+                <div className="mt-5 pt-5 border-t border-slate-100">
+                  <h3 className="text-sm font-bold text-navy mb-3">
+                    Key Program Highlights
+                  </h3>
+                  <ul className="grid sm:grid-cols-2 gap-2.5">
+                    {course.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-xs sm:text-sm text-slate-700"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Online Degree Details (Admin-managed) */}
+          <section id="online-details" className="scroll-mt-32">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-6">
+              <div className="flex items-center gap-2">
+                <GraduationCap className="h-5 w-5 text-crimson" />
+                <h2 className="text-lg sm:text-xl font-bold text-navy">
+                  Online Degree Details
+                </h2>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    label: "Mode of Education",
+                    value: modeOfEducation,
+                    icon: Laptop,
+                  },
+                  {
+                    label: "Eligibility Criteria",
+                    value:
+                      course.eligibility ||
+                      (course.level === "PG"
+                        ? "Graduation degree from a recognized university"
+                        : "10+2 (Higher Secondary) from a recognized board"),
+                    icon: ClipboardCheck,
+                  },
+                  {
+                    label: "Learning Format",
+                    value:
+                      course.learningFormat ||
+                      "Live weekend sessions + recorded LMS lectures",
+                    icon: BookOpen,
+                  },
+                  {
+                    label: "Approvals & Accreditation",
+                    value:
+                      course.accreditation ||
+                      "UGC-DEB entitled partner universities (check university page)",
+                    icon: ShieldCheck,
+                  },
+                  {
+                    label: "Program Structure",
+                    value: course.semesters || course.duration || "Semester-based",
+                    icon: Layers,
+                  },
+                  {
+                    label: "Examination Mode",
+                    value: course.examMode || "Online proctored exams",
+                    icon: CheckCircle2,
+                  },
+                  ...(course.emiInfo
+                    ? [
+                        {
+                          label: "EMI & Financing",
+                          value: course.emiInfo,
+                          icon: IndianRupee,
+                        },
+                      ]
+                    : []),
+                  ...(course.avgSalary
+                    ? [
+                        {
+                          label: "Typical Salary Range",
+                          value: course.avgSalary,
+                          icon: Briefcase,
+                        },
+                      ]
+                    : []),
+                ].map((row) => {
+                  const Icon = row.icon;
+                  return (
+                    <div
+                      key={row.label}
+                      className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3"
+                    >
+                      <div className="h-8 w-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-crimson shrink-0">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                          {row.label}
+                        </p>
+                        <p className="text-xs sm:text-sm font-semibold text-navy mt-0.5 leading-snug">
+                          {row.value}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {course.admissionProcess && course.admissionProcess.length > 0 && (
+                <div className="pt-5 border-t border-slate-100">
+                  <h3 className="text-sm font-bold text-navy mb-3">
+                    Admission Process
+                  </h3>
+                  <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {course.admissionProcess.map((step, idx) => (
+                      <li
+                        key={step}
+                        className="p-3.5 rounded-xl border border-slate-200/80 bg-white flex items-start gap-2.5"
+                      >
+                        <span className="h-6 w-6 rounded-full bg-crimson text-white text-xs font-bold flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span className="text-xs sm:text-sm font-medium text-navy leading-snug">
+                          {step}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </div>
           </section>
 

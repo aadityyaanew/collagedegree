@@ -28,6 +28,15 @@ export default function CoursesPage() {
     specializations: "",
     subjects: "",
     careers: "",
+    eligibility: "",
+    learningFormat: "",
+    accreditation: "",
+    semesters: "",
+    examMode: "",
+    emiInfo: "",
+    avgSalary: "",
+    admissionProcess: "",
+    highlights: "",
   });
 
   const parseArray = (str) => {
@@ -73,6 +82,8 @@ export default function CoursesPage() {
         specializations: parseArray(formData.specializations),
         subjects: parseArray(formData.subjects),
         careers: parseArray(formData.careers),
+        admissionProcess: parseArray(formData.admissionProcess),
+        highlights: parseArray(formData.highlights),
       };
 
       const body = isEditing ? { ...payload, id: editingId } : payload;
@@ -113,6 +124,15 @@ export default function CoursesPage() {
       specializations: formatArray(course.specializations),
       subjects: formatArray(course.subjects),
       careers: formatArray(course.careers),
+      eligibility: course.eligibility || "",
+      learningFormat: course.learningFormat || "",
+      accreditation: course.accreditation || "",
+      semesters: course.semesters || "",
+      examMode: course.examMode || "",
+      emiInfo: course.emiInfo || "",
+      avgSalary: course.avgSalary || "",
+      admissionProcess: formatArray(course.admissionProcess),
+      highlights: formatArray(course.highlights),
     });
     setEditingId(course._id);
     setShowAddForm(true);
@@ -124,7 +144,9 @@ export default function CoursesPage() {
     setEditingId(null);
     setFormData({ 
       name: "", slug: "", shortName: "", description: "", level: "UG", modeOfEducation: "Online", duration: "", category: "",
-      avgFees: "", image: "", topColleges: "", specializations: "", subjects: "", careers: ""
+      avgFees: "", image: "", topColleges: "", specializations: "", subjects: "", careers: "",
+      eligibility: "", learningFormat: "", accreditation: "", semesters: "", examMode: "",
+      emiInfo: "", avgSalary: "", admissionProcess: "", highlights: ""
     });
   };
 
@@ -330,6 +352,104 @@ export default function CoursesPage() {
                 placeholder="Software Engineer, Product Manager"
                 value={formData.careers}
                 onChange={e => setFormData({...formData, careers: e.target.value})}
+              />
+            </div>
+
+            {/* Online Degree Details */}
+            <div className="md:col-span-2 pt-4 mt-2 border-t border-slate-100">
+              <h3 className="text-sm font-bold text-navy mb-1">Online Degree Details</h3>
+              <p className="text-xs text-slate-500">
+                Shown directly on the course detail page so students can evaluate eligibility, format, approvals, and admission steps.
+              </p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Eligibility Criteria</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="e.g. Bachelor's degree with min 50% marks"
+                value={formData.eligibility}
+                onChange={e => setFormData({...formData, eligibility: e.target.value})}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Learning Format</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="e.g. Live Weekend Classes + Recorded LMS"
+                value={formData.learningFormat}
+                onChange={e => setFormData({...formData, learningFormat: e.target.value})}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Approvals &amp; Accreditation</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="e.g. UGC-DEB Entitled, AICTE Approved"
+                value={formData.accreditation}
+                onChange={e => setFormData({...formData, accreditation: e.target.value})}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Semesters / Structure</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="e.g. 4 Semesters"
+                value={formData.semesters}
+                onChange={e => setFormData({...formData, semesters: e.target.value})}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Exam Mode</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="e.g. Online Proctored Exams"
+                value={formData.examMode}
+                onChange={e => setFormData({...formData, examMode: e.target.value})}
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">EMI / Financing Info</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="e.g. No-Cost EMI from ₹4,500/month"
+                value={formData.emiInfo}
+                onChange={e => setFormData({...formData, emiInfo: e.target.value})}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Typical Salary Range</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="e.g. ₹6 – ₹12 LPA (varies by experience & role)"
+                value={formData.avgSalary}
+                onChange={e => setFormData({...formData, avgSalary: e.target.value})}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Program Highlights (Comma separated)</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="Flexible weekend classes, 24x7 LMS access, Dedicated academic mentor, Placement assistance"
+                value={formData.highlights}
+                onChange={e => setFormData({...formData, highlights: e.target.value})}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Admission Process Steps (Comma separated)</label>
+              <input
+                type="text"
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white"
+                placeholder="Online Registration, Document Verification, Fee Payment / EMI Setup, LMS Access"
+                value={formData.admissionProcess}
+                onChange={e => setFormData({...formData, admissionProcess: e.target.value})}
               />
             </div>
             <div className="md:col-span-2 flex justify-end gap-3 mt-4 pt-6 border-t border-slate-100">

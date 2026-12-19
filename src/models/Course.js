@@ -16,17 +16,28 @@ const courseSchema = new mongoose.Schema(
     specializations: [{ type: String }],
     subjects: [{ type: String }],
     careers: [{ type: String }],
+    // Detailed Online Degree information (all editable via Admin panel)
+    eligibility: { type: String, default: '' },
+    learningFormat: { type: String, default: '' },
+    accreditation: { type: String, default: '' },
+    semesters: { type: String, default: '' },
+    examMode: { type: String, default: '' },
+    emiInfo: { type: String, default: '' },
+    avgSalary: { type: String, default: '' },
+    admissionProcess: [{ type: String }],
+    highlights: [{ type: String }],
   },
   {
     timestamps: true,
   }
 );
 
-// Ensure schema changes (e.g. specializations, modeOfEducation) take effect across Next.js hot reloads
+// Ensure schema changes take effect across Next.js hot reloads
 if (
   mongoose.models.Course &&
   (!mongoose.models.Course.schema.path('specializations') ||
-    !mongoose.models.Course.schema.path('modeOfEducation'))
+    !mongoose.models.Course.schema.path('modeOfEducation') ||
+    !mongoose.models.Course.schema.path('learningFormat'))
 ) {
   delete mongoose.models.Course;
 }
