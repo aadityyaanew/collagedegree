@@ -5,6 +5,7 @@ import AssessmentAttempt from '@/models/AssessmentAttempt';
 import Student from '@/models/Student';
 import { getSessionStudent } from '@/lib/studentAuth';
 import { getQuestionsForRole, getRoleMeta } from '@/lib/careerRoles';
+import { notifyAdmin } from '@/lib/adminNotify';
 
 export const dynamic = 'force-dynamic';
 
@@ -128,6 +129,21 @@ export async function POST(request) {
 
     await Student.findByIdAndUpdate(session.studentId, {
       $set: { targetRole: roleMeta.name, lastActiveAt: new Date() },
+    });
+
+    await notifyAdmin({
+      subject: `[Career Studio Test] ${session.name || session.email} — ${readinessScore}/100`,
+      title: 'Skill Assessment Completed',
+      source: 'Career Studio Skill Assessment',
+      details: {
+        Student: session.name,
+        Email: session.email,
+        Role: roleMeta.name,
+        Difficulty: difficulty,
+        Score: `${readinessScore}/100`,
+        'Strong Skills': strongSkills,
+        'Weak Skills': weakSkills,
+      },
     });
 
     return NextResponse.json({ ...attempt.toObject(), _id: attempt._id.toString() }, { status: 201 });

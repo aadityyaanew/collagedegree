@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import dbConnect from "@/lib/mongodb";
 import Lead from "@/models/Lead";
+import { notifyAdmin } from "@/lib/adminNotify";
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -58,6 +59,28 @@ export async function POST(request) {
     });
 
     await lead.save();
+
+    await notifyAdmin({
+      subject: `[New Lead] ${lead.name} — ${lead.preferredCourse}`,
+      title: "New Lead / Counselling Submission",
+      source: lead.source,
+      details: {
+        Name: lead.name,
+        Phone: lead.phone,
+        Email: lead.email || "Not provided",
+        "Preferred Course": lead.preferredCourse,
+        City: lead.city || "Not provided",
+        State: lead.state,
+        Education: lead.education,
+        Stream: lead.stream,
+        Percentage: lead.percentage,
+        "Working Status": lead.workingStatus,
+        Budget: lead.budget,
+        Details: Object.keys(resolvedAnswersSummary).length
+          ? resolvedAnswersSummary
+          : undefined,
+      },
+    });
 
     revalidatePath('/admin');
     revalidatePath('/admin/leads');

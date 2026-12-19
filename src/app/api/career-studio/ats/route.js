@@ -3,6 +3,7 @@ import dbConnect from '@/lib/mongodb';
 import AtsScan from '@/models/AtsScan';
 import { getSessionStudent } from '@/lib/studentAuth';
 import { analyzeAtsMatch } from '@/lib/careerAi';
+import { notifyAdmin } from '@/lib/adminNotify';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,6 +34,20 @@ export async function POST(request) {
       targetRole,
       jobDescription: jobDescription.slice(0, 4000),
       ...analysis,
+    });
+
+    await notifyAdmin({
+      subject: `[Career Studio ATS] ${session.name || session.email} — ${scan.overallScore}/100`,
+      title: 'New ATS Score Scan',
+      source: 'Career Studio ATS Checker',
+      details: {
+        Student: session.name,
+        Email: session.email,
+        Resume: resumeTitle,
+        'Target Role': targetRole,
+        'ATS Score': `${scan.overallScore}/100`,
+        'Missing Skills': scan.missingSkills,
+      },
     });
 
     return NextResponse.json({ ...scan.toObject(), _id: scan._id.toString() }, { status: 201 });

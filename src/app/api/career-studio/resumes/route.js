@@ -4,6 +4,7 @@ import Resume from '@/models/Resume';
 import Student from '@/models/Student';
 import { getSessionStudent } from '@/lib/studentAuth';
 import { generateResumeSummary } from '@/lib/careerAi';
+import { notifyAdmin } from '@/lib/adminNotify';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,6 +50,19 @@ export async function POST(request) {
       projects: Array.isArray(body.projects) ? body.projects : [],
       certifications: Array.isArray(body.certifications) ? body.certifications : [],
       achievements: Array.isArray(body.achievements) ? body.achievements : [],
+    });
+
+    await notifyAdmin({
+      subject: `[Career Studio Resume] ${session.name || session.email}`,
+      title: 'New Resume Created',
+      source: 'Career Studio Resume Builder',
+      details: {
+        Student: session.name,
+        Email: session.email,
+        'Resume Title': resume.title,
+        'Target Role': resume.targetRole,
+        Template: resume.template,
+      },
     });
 
     return NextResponse.json({ ...resume.toObject(), _id: resume._id.toString() }, { status: 201 });

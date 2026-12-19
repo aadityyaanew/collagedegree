@@ -13,6 +13,7 @@ import {
   FaqSection,
   ContactSection,
   DegreeComparisonSection,
+  CareerStudioSection,
 } from "@/components/home";
 import dbConnect from "@/lib/mongodb";
 import Course from "@/models/Course";
@@ -62,6 +63,7 @@ export default async function HomePage() {
         <FeaturesSection />
         <ExploreCoursesSection courseList={courses} />
         <DegreeComparisonSection />
+        <CareerStudioSection />
         <HowItWorksSection />
         <HiringPartnersSection />
         <ExecutiveProgramsSection initialPrograms={executivePrograms} />

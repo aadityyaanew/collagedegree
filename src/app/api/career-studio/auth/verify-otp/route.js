@@ -8,6 +8,7 @@ import {
   signStudentToken,
   STUDENT_COOKIE_NAME,
 } from '@/lib/studentAuth';
+import { notifyAdmin } from '@/lib/adminNotify';
 
 export const dynamic = 'force-dynamic';
 
@@ -97,6 +98,19 @@ export async function POST(request) {
         emailVerified: true,
         consentGiven: Boolean(body.consentGiven !== false),
         lastActiveAt: new Date(),
+      });
+
+      await notifyAdmin({
+        subject: `[Career Studio Signup] ${student.name}`,
+        title: 'New Career Studio Student Signup',
+        source: 'Career Studio (Email OTP Signup)',
+        details: {
+          Name: student.name,
+          Email: student.email,
+          Phone: student.phone || 'Not provided',
+          Qualification: student.currentQualification,
+          'Target Role': student.targetRole,
+        },
       });
     } else {
       await EmailOtp.deleteMany({ email });

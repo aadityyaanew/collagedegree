@@ -14,3 +14,4 @@ export { default as FaqSection } from "./FaqSection";
 export { default as CtaSection } from "./CtaSection";
 export { default as ContactSection } from "./ContactSection";
 export { default as DegreeComparisonSection } from "./DegreeComparisonSection";
+export { default as CareerStudioSection } from "./CareerStudioSection";

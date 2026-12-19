@@ -4,6 +4,7 @@ import dbConnect from "@/lib/mongodb";
 import ScholarshipApplication from "@/models/ScholarshipApplication";
 import Lead from "@/models/Lead";
 import { generateReferenceNumber } from "@/lib/scholarshipDefaults";
+import { notifyAdmin } from "@/lib/adminNotify";
 
 export const dynamic = "force-dynamic";
 
@@ -75,6 +76,32 @@ export async function POST(request) {
     });
 
     await application.save();
+
+    await notifyAdmin({
+      subject: `[${type.toUpperCase()}] ${name} (${referenceNumber})`,
+      title:
+        type === "referral"
+          ? "New Scholarship Referral"
+          : type === "emi-cashback"
+          ? "New EMI Cashback Request"
+          : "New Scholarship Application",
+      source: `Scholarships Page (${referenceNumber})`,
+      details: {
+        "Reference ID": referenceNumber,
+        Type: type,
+        Name: name,
+        Phone: phone,
+        Email: application.email,
+        Course: application.course,
+        University: application.university,
+        Category: application.category,
+        Percentage: application.percentage,
+        "Family Income": application.familyIncome,
+        "Referrer Name": application.referrerName,
+        "Referrer Phone": application.referrerPhone,
+        "EMI Plan": application.emiPlan,
+      },
+    });
 
     // Also integrate with existing Lead CRM collection so counselling team sees it immediately
     try {
