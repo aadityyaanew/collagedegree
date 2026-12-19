@@ -1,18 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   PhoneCall,
   Briefcase,
   Award,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Loader2,
   ShieldCheck,
 } from "lucide-react";
 import SectionWrapper from "@/components/shared/SectionWrapper";
+import MobileRollerCarousel from "@/components/shared/MobileRollerCarousel";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -107,7 +105,6 @@ export default function MentorsSection({ initialMentors = [] }) {
       : FALLBACK_MENTORS;
   const [selectedMentor, setSelectedMentor] = useState("");
   const [mentorModalOpen, setMentorModalOpen] = useState(false);
-  const [mobileIndex, setMobileIndex] = useState(0);
   const [formsByMentor, setFormsByMentor] = useState({});
   const [submittedByMentor, setSubmittedByMentor] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -149,24 +146,6 @@ export default function MentorsSection({ initialMentors = [] }) {
         },
       };
     });
-  };
-
-  const safeIndex =
-    mentorsList.length > 0 ? mobileIndex % mentorsList.length : 0;
-  const activeMentor = mentorsList[safeIndex];
-
-  const handlePrev = () => {
-    setMobileIndex((prev) =>
-      mentorsList.length > 0
-        ? (prev - 1 + mentorsList.length) % mentorsList.length
-        : 0
-    );
-  };
-
-  const handleNext = () => {
-    setMobileIndex((prev) =>
-      mentorsList.length > 0 ? (prev + 1) % mentorsList.length : 0
-    );
   };
 
   const renderMentorCard = (mentor) => (
@@ -487,60 +466,15 @@ export default function MentorsSection({ initialMentors = [] }) {
           </p>
         </div>
 
-        {/* Mobile: Single Mentor Card View */}
-        {activeMentor && (
-          <div className="md:hidden mb-10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeMentor._id || activeMentor.id || activeMentor.name}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-              >
-                {renderMentorCard(activeMentor)}
-              </motion.div>
-            </AnimatePresence>
-
-            {mentorsList.length > 1 && (
-              <div className="flex items-center justify-center gap-4 mt-5">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous mentor"
-                  className="h-9 w-9 rounded-full bg-white border border-slate-200 text-navy flex items-center justify-center shadow-xs active:scale-95 transition-transform cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-
-                <div className="flex items-center gap-1.5">
-                  {mentorsList.map((m, idx) => (
-                    <button
-                      key={m._id || m.id || m.name || idx}
-                      type="button"
-                      onClick={() => setMobileIndex(idx)}
-                      aria-label={`Show mentor ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        idx === safeIndex
-                          ? "w-6 bg-crimson"
-                          : "w-2 bg-slate-300"
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next mentor"
-                  className="h-9 w-9 rounded-full bg-white border border-slate-200 text-navy flex items-center justify-center shadow-xs active:scale-95 transition-transform cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+        {/* Mobile: Auto-advancing Roller Carousel */}
+        <div className="md:hidden mb-10">
+          <MobileRollerCarousel
+            items={mentorsList}
+            renderItem={(mentor) => renderMentorCard(mentor)}
+            getKey={(m, idx) => m._id || m.id || m.name || idx}
+            ariaLabelPrefix="mentor"
+          />
+        </div>
 
         {/* Desktop: Mentor Cards Grid */}
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">

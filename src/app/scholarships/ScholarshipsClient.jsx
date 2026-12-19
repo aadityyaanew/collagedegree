@@ -12,8 +12,6 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   ShieldCheck,
   GraduationCap,
   FileCheck2,
@@ -21,6 +19,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { openLeadModal } from "@/components/shared/LeadPopupModal";
+import MobileRollerCarousel from "@/components/shared/MobileRollerCarousel";
 import EligibilityChecker from "@/components/scholarships/EligibilityChecker";
 import ScholarshipApplicationForm from "@/components/scholarships/ScholarshipApplicationForm";
 import ReferralSection from "@/components/scholarships/ReferralSection";
@@ -65,28 +64,10 @@ export default function ScholarshipsClient({
   const [prefillData, setPrefillData] = useState(null);
   const [prefillKey, setPrefillKey] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
-  const [mobileCatIndex, setMobileCatIndex] = useState(0);
 
   const activeCategories = (config.categories || []).filter((c) => c.active !== false);
-  const safeCatIndex =
-    activeCategories.length > 0 ? mobileCatIndex % activeCategories.length : 0;
-  const activeMobileCat = activeCategories[safeCatIndex];
   const maxAmount = Number(config.maxScholarshipAmount) || 50000;
   const referralAmount = Number(config.referralRewardAmount) || 7000;
-
-  const handlePrevCat = () => {
-    setMobileCatIndex((prev) =>
-      activeCategories.length > 0
-        ? (prev - 1 + activeCategories.length) % activeCategories.length
-        : 0
-    );
-  };
-
-  const handleNextCat = () => {
-    setMobileCatIndex((prev) =>
-      activeCategories.length > 0 ? (prev + 1) % activeCategories.length : 0
-    );
-  };
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -237,60 +218,15 @@ export default function ScholarshipsClient({
             </p>
           </div>
 
-          {/* Mobile: One Category Card at a Time */}
-          {activeMobileCat && (
-            <div className="sm:hidden">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeMobileCat.slug}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {renderCategoryCard(activeMobileCat)}
-                </motion.div>
-              </AnimatePresence>
-
-              {activeCategories.length > 1 && (
-                <div className="flex items-center justify-center gap-4 mt-5">
-                  <button
-                    type="button"
-                    onClick={handlePrevCat}
-                    aria-label="Previous scholarship category"
-                    className="h-9 w-9 rounded-full bg-white border border-slate-200 text-navy flex items-center justify-center shadow-xs active:scale-95 transition-transform cursor-pointer"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-
-                  <div className="flex items-center gap-1.5">
-                    {activeCategories.map((cat, idx) => (
-                      <button
-                        key={cat.slug}
-                        type="button"
-                        onClick={() => setMobileCatIndex(idx)}
-                        aria-label={`Show ${cat.shortLabel || cat.title}`}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          idx === safeCatIndex
-                            ? "w-6 bg-crimson"
-                            : "w-2 bg-slate-300"
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleNextCat}
-                    aria-label="Next scholarship category"
-                    className="h-9 w-9 rounded-full bg-white border border-slate-200 text-navy flex items-center justify-center shadow-xs active:scale-95 transition-transform cursor-pointer"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+          {/* Mobile: Auto-advancing Roller Carousel */}
+          <div className="sm:hidden">
+            <MobileRollerCarousel
+              items={activeCategories}
+              renderItem={(cat) => renderCategoryCard(cat)}
+              getKey={(cat) => cat.slug}
+              ariaLabelPrefix="scholarship category"
+            />
+          </div>
 
           {/* Desktop / Tablet Grid */}
           <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

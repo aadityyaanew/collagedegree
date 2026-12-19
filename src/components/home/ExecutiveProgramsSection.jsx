@@ -2,11 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   Globe2,
   Landmark,
   Cpu,
@@ -17,6 +14,7 @@ import {
   IndianRupee,
 } from "lucide-react";
 import SectionWrapper from "@/components/shared/SectionWrapper";
+import MobileRollerCarousel from "@/components/shared/MobileRollerCarousel";
 import { openLeadModal } from "@/components/shared/LeadPopupModal";
 
 const CATEGORIES = [
@@ -79,7 +77,6 @@ const CATEGORY_META = {
 
 export default function ExecutiveProgramsSection({ initialPrograms = [] }) {
   const [active, setActive] = useState("all");
-  const [mobileIndex, setMobileIndex] = useState(0);
 
   const sourceList =
     initialPrograms && initialPrograms.length > 0
@@ -91,27 +88,8 @@ export default function ExecutiveProgramsSection({ initialPrograms = [] }) {
       ? sourceList
       : sourceList.filter((p) => p.category === active);
 
-  const safeIndex =
-    visiblePrograms.length > 0 ? mobileIndex % visiblePrograms.length : 0;
-  const activeProgram = visiblePrograms[safeIndex];
-
   const handleCategoryChange = (id) => {
     setActive(id);
-    setMobileIndex(0);
-  };
-
-  const handlePrev = () => {
-    setMobileIndex((prev) =>
-      visiblePrograms.length > 0
-        ? (prev - 1 + visiblePrograms.length) % visiblePrograms.length
-        : 0
-    );
-  };
-
-  const handleNext = () => {
-    setMobileIndex((prev) =>
-      visiblePrograms.length > 0 ? (prev + 1) % visiblePrograms.length : 0
-    );
   };
 
   const renderProgramCard = (program) => {
@@ -253,60 +231,16 @@ export default function ExecutiveProgramsSection({ initialPrograms = [] }) {
           </div>
         </div>
 
-        {/* Mobile: Single Card View (like Format Comparison) */}
-        {activeProgram && (
-          <div className="md:hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${active}-${activeProgram._id || activeProgram.title}`}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-              >
-                {renderProgramCard(activeProgram)}
-              </motion.div>
-            </AnimatePresence>
-
-            {visiblePrograms.length > 1 && (
-              <div className="flex items-center justify-center gap-4 mt-5">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous program"
-                  className="h-9 w-9 rounded-full bg-white border border-slate-200 text-navy flex items-center justify-center shadow-xs active:scale-95 transition-transform cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-
-                <div className="flex items-center gap-1.5">
-                  {visiblePrograms.map((p, idx) => (
-                    <button
-                      key={p._id || p.title || idx}
-                      type="button"
-                      onClick={() => setMobileIndex(idx)}
-                      aria-label={`Show program ${idx + 1}`}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        idx === safeIndex
-                          ? "w-6 bg-crimson"
-                          : "w-2 bg-slate-300"
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next program"
-                  className="h-9 w-9 rounded-full bg-white border border-slate-200 text-navy flex items-center justify-center shadow-xs active:scale-95 transition-transform cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
-          </div>
-        )}
+        {/* Mobile: Auto-advancing Roller Carousel */}
+        <div className="md:hidden">
+          <MobileRollerCarousel
+            key={active}
+            items={visiblePrograms}
+            renderItem={(program) => renderProgramCard(program)}
+            getKey={(p, idx) => p._id || p.title || idx}
+            ariaLabelPrefix="program"
+          />
+        </div>
 
         {/* Desktop: High-Contrast Crisp White Cards Grid */}
         <div

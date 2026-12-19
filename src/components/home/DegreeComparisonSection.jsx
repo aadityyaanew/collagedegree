@@ -1,8 +1,8 @@
 "use client";
 
-import { Check, X, GraduationCap, ChevronDown } from "lucide-react";
+import { Check, X, GraduationCap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import SectionWrapper from "@/components/shared/SectionWrapper";
 
 export default function DegreeComparisonSection() {
@@ -18,12 +18,49 @@ export default function DegreeComparisonSection() {
   ];
 
   const [activeTab, setActiveTab] = useState("online");
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef(null);
 
   const tabs = [
     { id: "online", label: "Online", subtitle: "Best for modern learners", data: "online" },
     { id: "distance", label: "Distance", subtitle: "For self-paced study", data: "distance" },
     { id: "regular", label: "Regular", subtitle: "Traditional campus", data: "regular" },
   ];
+
+  // Auto-advance comparison card roller on mobile
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveTab((prev) => {
+        const idx = tabs.findIndex((t) => t.id === prev);
+        return tabs[(idx + 1) % tabs.length].id;
+      });
+    }, 4500);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPaused, activeTab]);
+
+  const handleTouchStart = (e) => {
+    setIsPaused(true);
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    const startX = touchStartX.current;
+    touchStartX.current = null;
+    setIsPaused(false);
+    if (startX === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? startX;
+    const delta = endX - startX;
+    if (Math.abs(delta) > 40) {
+      const idx = tabs.findIndex((t) => t.id === activeTab);
+      const nextIdx =
+        delta < 0
+          ? (idx + 1) % tabs.length
+          : (idx - 1 + tabs.length) % tabs.length;
+      setActiveTab(tabs[nextIdx].id);
+    }
+  };
 
   const CheckIcon = () => (
     <div className="bg-emerald-50 text-emerald-600 rounded-full p-1 ml-3 shrink-0">
@@ -53,8 +90,12 @@ export default function DegreeComparisonSection() {
           </p>
         </div>
 
-        {/* Mobile: Tab Switcher */}
-        <div className="md:hidden mb-6">
+        {/* Mobile: Tab Switcher + Auto-advancing Roller */}
+        <div
+          className="md:hidden mb-6 overflow-x-clip"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div className="flex bg-white rounded-2xl border border-slate-200 p-1 gap-1">
             {tabs.map((tab) => (
               <button
