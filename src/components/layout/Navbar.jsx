@@ -14,6 +14,7 @@ const navLinks = [
   { label: "Courses", href: "/courses" },
   { label: "Compare", href: "/compare" },
   { label: "Scholarships", href: "/scholarships" },
+  { label: "Career Studio", href: "/career-studio" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

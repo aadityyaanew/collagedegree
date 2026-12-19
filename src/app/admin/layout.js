@@ -11,6 +11,7 @@ import {
   Award,
   Globe2,
   UserCheck,
+  Sparkles,
   LogOut,
   Menu,
   X,
@@ -28,6 +29,7 @@ const navigation = [
   { name: "Scholarships", href: "/admin/scholarships", icon: Award },
   { name: "Executive", href: "/admin/executive-programs", icon: Globe2 },
   { name: "Mentors", href: "/admin/mentors", icon: UserCheck },
+  { name: "Career Studio", href: "/admin/career-studio", icon: Sparkles },
 ];
 
 export default function AdminLayout({ children }) {
