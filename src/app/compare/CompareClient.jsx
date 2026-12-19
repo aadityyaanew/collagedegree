@@ -147,13 +147,18 @@ function CollegeSelector({ selectedId, onSelect, excludeIds = [], collegeList = 
             </div>
           </div>
         ) : (
-          <div className="w-full border-2 border-dashed border-slate-200 rounded-xl p-3 sm:p-5 hover:border-crimson/50 hover:bg-crimson-50/40 transition-colors flex flex-row sm:flex-col items-center justify-center gap-2 sm:gap-1.5 cursor-pointer bg-white/60">
-            <div className="h-7 w-7 sm:h-9 sm:w-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:text-crimson shrink-0">
-              <Plus className="h-4 w-4" />
+          <div className="w-full h-full min-h-[78px] sm:min-h-[104px] border-2 border-dashed border-slate-200 hover:border-crimson/50 bg-white hover:bg-crimson-50/30 rounded-2xl p-3 sm:p-5 transition-all flex flex-row sm:flex-col items-center justify-center gap-2.5 sm:gap-2 cursor-pointer group shadow-2xs hover:shadow-sm">
+            <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl bg-crimson-50 group-hover:bg-crimson flex items-center justify-center text-crimson group-hover:text-white transition-colors shrink-0">
+              <Plus className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
-            <p className="text-xs sm:text-sm font-medium text-slate-600">
-              {index === 2 ? "+ Add 3rd College" : `+ Select College ${index + 1}`}
-            </p>
+            <div className="text-left sm:text-center">
+              <p className="text-xs sm:text-sm font-bold text-navy group-hover:text-crimson transition-colors">
+                {index === 2 ? "Add 3rd University" : `Select University ${index + 1}`}
+              </p>
+              <p className="hidden sm:block text-[11px] text-slate-400">
+                Click to search &amp; choose
+              </p>
+            </div>
           </div>
         )}
       </DialogTrigger>
@@ -522,31 +527,62 @@ function CompareContent() {
   return (
     <main className="flex-1 bg-slate-50 min-h-screen">
       {/* Header */}
-      <div className="bg-white border-b border-slate-200">
-        <div className="container-main py-4 sm:py-6 px-4">
-          <div className="flex items-center justify-between gap-4">
+      <div className="bg-[#441014] text-white">
+        <div className="container-main py-8 sm:py-11 px-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div>
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-navy tracking-tight mb-0.5 sm:mb-1">
-                Compare Colleges
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-rose-100 text-[11px] font-bold uppercase tracking-wider mb-3">
+                <Layers className="h-3.5 w-3.5" />
+                Side-by-Side Comparison
+              </span>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2">
+                Compare Universities
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500">
-                Side-by-side comparison of fees, verified placements, NIRF rankings, and ROI.
+              <p className="text-sm sm:text-base text-rose-100/85 max-w-2xl">
+                Compare up to 3 universities on total fees, NAAC &amp; NIRF
+                rankings, placements, courses, and eligibility in one clear view.
               </p>
             </div>
-            {hasComparison && (
-              <button
-                onClick={() => setSelectedIds(["", "", ""])}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-crimson text-xs font-semibold shrink-0 transition-colors shadow-2xs cursor-pointer active:scale-95"
+            <div className="flex items-center gap-2.5 shrink-0">
+              {hasComparison && (
+                <button
+                  onClick={() => setSelectedIds(["", "", ""])}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-colors cursor-pointer active:scale-95"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Reset All</span>
+                </button>
+              )}
+              <Link
+                href="/colleges"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-[#441014] text-xs font-bold transition-colors"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Reset All</span>
-              </button>
-            )}
+                <span>Browse All</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 mt-5 pt-5 border-t border-white/15">
+            {[
+              { icon: IndianRupee, label: "Total Fees & EMI" },
+              { icon: TrendingUp, label: "Avg & Highest Package" },
+              { icon: Trophy, label: "NIRF & NAAC Grade" },
+              { icon: GraduationCap, label: "Courses Offered" },
+            ].map((chip) => (
+              <span
+                key={chip.label}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-rose-50"
+              >
+                <chip.icon className="h-3.5 w-3.5 text-rose-200" />
+                {chip.label}
+              </span>
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="container-main py-4 sm:py-6 px-3 sm:px-4 pb-28 lg:pb-12">
+      <div className="container-main py-6 sm:py-8 px-3 sm:px-4 pb-28 lg:pb-14">
         {/* College Selectors: 2 on mobile, 3 on sm/lg */}
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
           {selectedIds.map((id, i) => (
@@ -602,7 +638,7 @@ function CompareContent() {
               </span>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   {/* Sticky Header with college names */}
@@ -809,18 +845,145 @@ function CompareContent() {
             </div>
           </div>
         ) : (
-          /* Empty / Prompt State */
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-12 text-center shadow-xs">
-            <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-crimson-light flex items-center justify-center mx-auto mb-3 sm:mb-4 text-crimson">
-              <Layers className="h-7 w-7 sm:h-8 sm:w-8" />
+          /* Empty / Prompt State with Quick Popular Comparisons */
+          <div className="space-y-6">
+            <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-12 text-center shadow-xs">
+              <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-crimson-50 border border-crimson/15 flex items-center justify-center mx-auto mb-4 text-crimson">
+                <Layers className="h-7 w-7 sm:h-8 sm:w-8" />
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-navy mb-2">
+                Select at least 2 universities to compare
+              </h3>
+              <p className="text-sm text-slate-500 max-w-md mx-auto mb-8">
+                Click any slot above to pick your favorite universities and see
+                their fees, NAAC grade, placements, and courses side by side.
+              </p>
+
+              <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto text-left">
+                {[
+                  { n: "01", title: "Pick Universities", desc: "Select 2 or 3 colleges from the slots above." },
+                  { n: "02", title: "Compare Details", desc: "Check fees, NAAC, placements & facilities." },
+                  { n: "03", title: "Decide Confidently", desc: "Book free counselling for your shortlist." },
+                ].map((step) => (
+                  <div
+                    key={step.n}
+                    className="p-4 rounded-xl bg-slate-50 border border-slate-200/80"
+                  >
+                    <span className="text-xs font-extrabold text-crimson">
+                      STEP {step.n}
+                    </span>
+                    <p className="text-sm font-bold text-navy mt-1">
+                      {step.title}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-0.5">{step.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <h3 className="text-base sm:text-lg font-bold text-navy mb-1.5">
-              Select Colleges to Compare
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto">
-              Choose at least two colleges above to see a detailed side-by-side
-              comparison of fees, placements, rankings, and more.
-            </p>
+
+            {collegeList.length >= 2 && (
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-crimson">
+                      Suggested Pairs
+                    </p>
+                    <h4 className="text-lg font-extrabold text-navy">
+                      Popular Comparisons
+                    </h4>
+                  </div>
+                </div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {[
+                    [0, 1],
+                    [0, 2],
+                    [1, 2],
+                    [0, 3],
+                    [1, 3],
+                    [2, 3],
+                  ]
+                    .filter(([a, b]) => collegeList[a] && collegeList[b])
+                    .map(([a, b], idx) => {
+                      const cA = collegeList[a];
+                      const cB = collegeList[b];
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setSelectedIds([cA.id, cB.id, ""])}
+                          className="group bg-white border border-slate-200 hover:border-crimson/40 hover:shadow-lg rounded-2xl overflow-hidden text-left transition-all duration-200 cursor-pointer flex flex-col"
+                        >
+                          {/* Dual University Visual Tiles */}
+                          <div className="relative grid grid-cols-2 gap-px bg-slate-200">
+                            <div className="relative h-24 bg-slate-50 p-3 flex items-center justify-center">
+                              {cA.logo ? (
+                                <Image
+                                  src={cA.logo}
+                                  alt={cA.shortName}
+                                  width={110}
+                                  height={48}
+                                  className="max-h-12 w-auto max-w-full object-contain"
+                                />
+                              ) : (
+                                <span className="text-xs font-bold text-navy text-center line-clamp-2">
+                                  {cA.shortName}
+                                </span>
+                              )}
+                            </div>
+                            <div className="relative h-24 bg-slate-50 p-3 flex items-center justify-center">
+                              {cB.logo ? (
+                                <Image
+                                  src={cB.logo}
+                                  alt={cB.shortName}
+                                  width={110}
+                                  height={48}
+                                  className="max-h-12 w-auto max-w-full object-contain"
+                                />
+                              ) : (
+                                <span className="text-xs font-bold text-navy text-center line-clamp-2">
+                                  {cB.shortName}
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Center VS Pill */}
+                            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-crimson text-white text-[10px] font-extrabold flex items-center justify-center shadow-md ring-2 ring-white">
+                              VS
+                            </span>
+                          </div>
+
+                          {/* Card Body */}
+                          <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                            <div className="grid grid-cols-2 gap-2 text-center">
+                              <div>
+                                <p className="text-xs font-bold text-navy line-clamp-1">
+                                  {cA.shortName}
+                                </p>
+                                <p className="text-[10px] text-slate-500">
+                                  NAAC {cA.naacGrade || "A"}
+                                </p>
+                              </div>
+                              <div>
+                                <p className="text-xs font-bold text-navy line-clamp-1">
+                                  {cB.shortName}
+                                </p>
+                                <p className="text-[10px] text-slate-500">
+                                  NAAC {cB.naacGrade || "A"}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="w-full py-2 px-3 rounded-xl bg-crimson-50 group-hover:bg-crimson text-crimson group-hover:text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                              <span>Compare Now</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

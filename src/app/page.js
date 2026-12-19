@@ -6,6 +6,9 @@ import {
   FeaturesSection,
   ExploreCoursesSection,
   HowItWorksSection,
+  HiringPartnersSection,
+  ExecutiveProgramsSection,
+  MentorsSection,
   TestimonialsSection,
   FaqSection,
   ContactSection,
@@ -13,25 +16,34 @@ import {
 } from "@/components/home";
 import dbConnect from "@/lib/mongodb";
 import Course from "@/models/Course";
+import ExecutiveProgram from "@/models/ExecutiveProgram";
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function HomePage() {
   let courses = [];
+  let executivePrograms = [];
   try {
     const conn = await dbConnect();
     if (conn) {
-      // Fetch courses and serialize them for the client component
-      const dbCourses = await Course.find({}).lean();
+      // Fetch courses and executive programs in parallel
+      const [dbCourses, dbExec] = await Promise.all([
+        Course.find({}).lean(),
+        ExecutiveProgram.find({}).sort({ order: 1, createdAt: -1 }).lean(),
+      ]);
       courses = dbCourses.map(c => ({
         ...c,
         _id: c._id.toString(),
         id: c.slug, // mapping for the frontend to use
       }));
+      executivePrograms = dbExec.map(p => ({
+        ...p,
+        _id: p._id.toString(),
+      }));
     }
   } catch (error) {
-    console.error("Failed to fetch courses on HomePage:", error);
+    console.error("Failed to fetch homepage data:", error);
   }
 
   return (
@@ -44,6 +56,9 @@ export default async function HomePage() {
         <ExploreCoursesSection courseList={courses} />
         <DegreeComparisonSection />
         <HowItWorksSection />
+        <HiringPartnersSection />
+        <ExecutiveProgramsSection initialPrograms={executivePrograms} />
+        <MentorsSection />
         <TestimonialsSection />
         <FaqSection />
         <ContactSection />

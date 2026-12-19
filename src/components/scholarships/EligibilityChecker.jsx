@@ -474,7 +474,7 @@ export default function EligibilityChecker({
 
                 <div className="grid sm:grid-cols-3 gap-3">
                   <div className="p-4 rounded-xl border border-slate-200 bg-white">
-                    <Sparkles className="h-4 w-4 text-purple-600 mb-1.5" />
+                    <Sparkles className="h-4 w-4 text-crimson mb-1.5" />
                     <p className="text-xs font-bold text-navy">
                       Need-Based Support
                     </p>
@@ -487,7 +487,7 @@ export default function EligibilityChecker({
                     </p>
                   </div>
                   <div className="p-4 rounded-xl border border-slate-200 bg-white">
-                    <Wallet className="h-4 w-4 text-blue-600 mb-1.5" />
+                    <Wallet className="h-4 w-4 text-crimson mb-1.5" />
                     <p className="text-xs font-bold text-navy">
                       EMI Cashback Offer
                     </p>

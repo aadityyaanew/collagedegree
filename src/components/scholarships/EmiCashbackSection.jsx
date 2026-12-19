@@ -49,17 +49,17 @@ export default function EmiCashbackSection({ enabled = true }) {
   return (
     <section id="emi-cashback" className="scroll-mt-20 py-14 sm:py-20 bg-slate-50 border-t border-slate-200">
       <div className="container-main">
-        <div className="bg-blue-950 text-white rounded-3xl p-7 sm:p-10 lg:p-12">
+        <div className="bg-[#441014] text-white rounded-3xl p-7 sm:p-10 lg:p-12">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-blue-100 text-xs font-semibold mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-rose-100 text-xs font-semibold mb-4">
                 <Wallet className="h-3.5 w-3.5" />
                 First EMI Cashback Offer
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-3">
                 Your Education EMI Starts Here. Your First EMI Comes Back to You!
               </h2>
-              <p className="text-sm sm:text-base text-blue-100/85 leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-rose-100/85 leading-relaxed mb-6">
                 Eligible students enrolling in a qualifying full-course EMI
                 payment plan through Compare Degree may receive a cashback
                 equivalent to their first EMI directly into their bank account.
@@ -79,7 +79,7 @@ export default function EmiCashbackSection({ enabled = true }) {
                 ))}
               </div>
 
-              <p className="text-xs text-blue-200/80">
+              <p className="text-xs text-rose-100/75">
                 Cashback is subject to applicable offer conditions, payment
                 completion, and eligibility verification.
               </p>
@@ -91,14 +91,14 @@ export default function EmiCashbackSection({ enabled = true }) {
                   <p className="text-sm font-semibold text-white mb-2">
                     Check if your course &amp; EMI plan qualify
                   </p>
-                  <p className="text-xs text-blue-100/80 mb-5">
+                  <p className="text-xs text-rose-100/80 mb-5">
                     Our counselling team verifies eligible partner banks and
                     full-course EMI cashback offers.
                   </p>
                   <Button
                     type="button"
                     onClick={() => setShowForm(true)}
-                    className="w-full bg-white text-blue-950 hover:bg-blue-50 font-bold rounded-xl h-11"
+                    className="w-full bg-white text-[#441014] hover:bg-rose-50 font-bold rounded-xl h-11"
                   >
                     Check EMI Cashback Eligibility
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -109,7 +109,7 @@ export default function EmiCashbackSection({ enabled = true }) {
                   <CheckCircle2 className="h-9 w-9 text-emerald-600 mx-auto" />
                   <p className="text-base font-bold">Request Received!</p>
                   <p className="text-xs text-slate-600">
-                    Reference ID: <strong className="text-blue-900">{refCode}</strong>
+                    Reference ID: <strong className="text-crimson">{refCode}</strong>
                   </p>
                   <p className="text-xs text-slate-500">
                     Our team will confirm your EMI cashback eligibility shortly.
@@ -133,7 +133,7 @@ export default function EmiCashbackSection({ enabled = true }) {
                     placeholder="Full Name *"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full h-10 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-blue-600"
+                    className="w-full h-10 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-crimson"
                   />
                   <input
                     required
@@ -141,7 +141,7 @@ export default function EmiCashbackSection({ enabled = true }) {
                     placeholder="Mobile Number *"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="w-full h-10 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-blue-600"
+                    className="w-full h-10 px-3 rounded-xl border border-slate-200 text-sm outline-none focus:border-crimson"
                   />
                   <select
                     value={form.course}
@@ -159,7 +159,7 @@ export default function EmiCashbackSection({ enabled = true }) {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-blue-900 hover:bg-blue-950 text-white font-semibold rounded-xl h-10"
+                    className="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold rounded-xl h-10"
                   >
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin mr-2" />

@@ -40,14 +40,14 @@ const ICON_MAP = {
 
 const ACCENT_MAP = {
   blue: {
-    badge: "bg-blue-50 text-blue-700 border-blue-200",
-    iconBg: "bg-blue-50 text-blue-700 group-hover:bg-blue-700 group-hover:text-white",
-    border: "hover:border-blue-300",
+    badge: "bg-crimson-50 text-crimson border-crimson/20",
+    iconBg: "bg-crimson-50 text-crimson group-hover:bg-crimson group-hover:text-white",
+    border: "hover:border-crimson/40",
   },
   purple: {
-    badge: "bg-purple-50 text-purple-700 border-purple-200",
-    iconBg: "bg-purple-50 text-purple-700 group-hover:bg-purple-700 group-hover:text-white",
-    border: "hover:border-purple-300",
+    badge: "bg-rose-50 text-[#441014] border-rose-200",
+    iconBg: "bg-rose-50 text-[#441014] group-hover:bg-[#441014] group-hover:text-white",
+    border: "hover:border-rose-300",
   },
   crimson: {
     badge: "bg-crimson-50 text-crimson border-crimson/20",
@@ -219,7 +219,7 @@ export default function ScholarshipsClient({
       {/* Need-Based Financial Assistance Banner */}
       <section className="py-14 sm:py-20 bg-white border-t border-slate-200">
         <div className="container-main">
-          <div className="bg-navy text-white rounded-3xl p-7 sm:p-10 lg:p-12">
+          <div className="bg-[#441014] text-white rounded-3xl p-7 sm:p-10 lg:p-12">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold mb-4">

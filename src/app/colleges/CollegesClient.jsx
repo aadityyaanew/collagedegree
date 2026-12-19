@@ -472,7 +472,7 @@ export default function CollegesClient({ initialColleges = [] }) {
                 Showing {filtered.length} online {filtered.length === 1 ? "university" : "universities"}
               </p>
               {filtered.length > 0 ? (
-                <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
                   {filtered.map((college) => (
                     <CollegeCard key={college._id || college.id} college={college} />
                   ))}

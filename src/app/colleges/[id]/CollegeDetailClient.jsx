@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CourseCounsellingForm from "@/components/shared/CourseCounsellingForm";
 import { formatFees, formatPackage } from "@/lib/formatters";
 
 function Trophy(props) {
@@ -271,8 +272,11 @@ export default function CollegeDetailClient({ initialCollege }) {
           </div>
         </div>
 
-        {/* Scrollable Details Sections */}
-        <div className="container-main py-8 sm:py-10 space-y-8">
+        {/* Scrollable Details + Sticky Right Counselling Form */}
+        <div className="container-main py-8 sm:py-10">
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            {/* Left Main Content */}
+            <div className="lg:col-span-8 space-y-8 min-w-0">
           {/* Overview Section */}
           <section id="overview" className="scroll-mt-32 space-y-6">
             <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
@@ -458,6 +462,29 @@ export default function CollegeDetailClient({ initialCollege }) {
               </div>
             </div>
           </section>
+            </div>
+
+            {/* Right Sticky Free Counselling Form */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-32">
+              <CourseCounsellingForm
+                collegeName={college.shortName || college.name}
+                coursesList={Array.from(
+                  new Set([
+                    ...(college.coursesOffered || []),
+                    ...(college.fees
+                      ? Object.keys(college.fees).map((k) =>
+                          k === "btech"
+                            ? "B.Tech"
+                            : k === "mtech"
+                            ? "M.Tech"
+                            : k.toUpperCase()
+                        )
+                      : []),
+                  ])
+                )}
+              />
+            </aside>
+          </div>
         </div>
 
         {/* Mobile Sticky Action Bar */}

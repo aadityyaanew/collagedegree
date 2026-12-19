@@ -57,7 +57,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
       <div className="container-main">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-semibold mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimson-50 border border-crimson/20 text-crimson text-xs font-semibold mb-4">
               <Gift className="h-3.5 w-3.5" />
               Separate Referral Rewards Program
             </span>
@@ -80,7 +80,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                 "Separate from tuition scholarships",
               ].map((point) => (
                 <div key={point} className="flex items-start gap-2 text-sm text-slate-700">
-                  <CheckCircle2 className="h-4 w-4 text-purple-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-crimson shrink-0 mt-0.5" />
                   <span>{point}</span>
                 </div>
               ))}
@@ -104,7 +104,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                   <p className="text-sm text-slate-600">
                     Track your referral using this reference ID:
                   </p>
-                  <p className="text-lg font-bold text-purple-700 bg-white border border-purple-200 rounded-xl px-4 py-2 inline-block">
+                  <p className="text-lg font-bold text-crimson bg-white border border-crimson/20 rounded-xl px-4 py-2 inline-block">
                     {refCode}
                   </p>
                   <div>
@@ -142,7 +142,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                           setForm({ ...form, referrerName: e.target.value })
                         }
                         placeholder="Your full name"
-                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-purple-600"
+                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-crimson"
                       />
                     </div>
                     <div>
@@ -157,7 +157,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                           setForm({ ...form, referrerPhone: e.target.value })
                         }
                         placeholder="10-digit number"
-                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-purple-600"
+                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-crimson"
                       />
                     </div>
                   </div>
@@ -174,7 +174,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                           setForm({ ...form, name: e.target.value })
                         }
                         placeholder="Friend's full name"
-                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-purple-600"
+                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-crimson"
                       />
                     </div>
                     <div>
@@ -189,7 +189,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                           setForm({ ...form, phone: e.target.value })
                         }
                         placeholder="10-digit number"
-                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-purple-600"
+                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-crimson"
                       />
                     </div>
                   </div>
@@ -205,7 +205,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                           setForm({ ...form, email: e.target.value })
                         }
                         placeholder="optional"
-                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-purple-600"
+                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-crimson"
                       />
                     </div>
                     <div>
@@ -217,7 +217,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                         onChange={(e) =>
                           setForm({ ...form, course: e.target.value })
                         }
-                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-purple-600"
+                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-crimson"
                       >
                         {["MBA", "MCA", "BBA", "BCA", "BA", "B.Com", "MA", "M.Com", "Other"].map(
                           (c) => (
@@ -232,7 +232,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold rounded-xl h-11"
+                    className="w-full bg-crimson hover:bg-crimson-dark text-white font-semibold rounded-xl h-11"
                   >
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin mr-2" />

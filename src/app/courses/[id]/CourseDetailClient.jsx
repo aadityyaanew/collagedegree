@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CollegeCard from "@/components/shared/CollegeCard";
+import CourseCounsellingForm from "@/components/shared/CourseCounsellingForm";
 
 export default function CourseDetailClient({
   initialCourse,
@@ -295,8 +296,11 @@ export default function CourseDetailClient({
           </div>
         </div>
 
-        {/* Scrollable Details Sections */}
-        <div className="container-main py-8 sm:py-10 space-y-8">
+        {/* Scrollable Details + Sticky Right Counselling Form */}
+        <div className="container-main py-8 sm:py-10">
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            {/* Left Main Content */}
+            <div className="lg:col-span-8 space-y-8 min-w-0">
           {/* Overview */}
           <section id="overview" className="scroll-mt-32">
             <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
@@ -400,7 +404,7 @@ export default function CourseDetailClient({
               <h2 className="text-lg sm:text-xl font-bold text-navy mb-5">
                 Top Colleges for {course.shortName}
               </h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid sm:grid-cols-2 gap-5">
                 {topColleges.map((college) => {
                   const matchedEntry = college.fees
                     ? Object.entries(college.fees).find(([k]) => {
@@ -426,6 +430,15 @@ export default function CourseDetailClient({
               </div>
             </section>
           )}
+            </div>
+
+            {/* Right Sticky Free Counselling Form */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-32">
+              <CourseCounsellingForm
+                courseName={course.shortName || course.name}
+              />
+            </aside>
+          </div>
         </div>
       </main>
       <Footer />

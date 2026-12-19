@@ -6,6 +6,9 @@ export { default as TrustedUniversitiesSection } from "./TrustedUniversitiesSect
 export { default as CollegePredictorSection } from "./CollegePredictorSection";
 export { default as ExploreCoursesSection } from "./ExploreCoursesSection";
 export { default as HowItWorksSection } from "./HowItWorksSection";
+export { default as HiringPartnersSection } from "./HiringPartnersSection";
+export { default as ExecutiveProgramsSection } from "./ExecutiveProgramsSection";
+export { default as MentorsSection } from "./MentorsSection";
 export { default as TestimonialsSection } from "./TestimonialsSection";
 export { default as FaqSection } from "./FaqSection";
 export { default as CtaSection } from "./CtaSection";
