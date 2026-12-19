@@ -19,6 +19,7 @@ export default function CoursesPage() {
     shortName: "",
     description: "",
     level: "UG",
+    modeOfEducation: "Online",
     duration: "",
     category: "",
     avgFees: "",
@@ -103,6 +104,7 @@ export default function CoursesPage() {
       shortName: course.shortName || "",
       description: course.description || "",
       level: course.level || "UG",
+      modeOfEducation: course.modeOfEducation || "Online",
       duration: course.duration || "",
       category: course.category || "",
       avgFees: course.avgFees || "",
@@ -121,7 +123,7 @@ export default function CoursesPage() {
     setShowAddForm(false);
     setEditingId(null);
     setFormData({ 
-      name: "", slug: "", shortName: "", description: "", level: "UG", duration: "", category: "",
+      name: "", slug: "", shortName: "", description: "", level: "UG", modeOfEducation: "Online", duration: "", category: "",
       avgFees: "", image: "", topColleges: "", specializations: "", subjects: "", careers: ""
     });
   };
@@ -235,6 +237,19 @@ export default function CoursesPage() {
                 <option value="PG">Postgraduate (PG)</option>
                 <option value="Diploma">Diploma</option>
                 <option value="PhD">PhD</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Mode of Education</label>
+              <select 
+                className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white cursor-pointer"
+                value={formData.modeOfEducation}
+                onChange={e => setFormData({...formData, modeOfEducation: e.target.value})}
+              >
+                <option value="Online">Online</option>
+                <option value="Distance">Distance</option>
+                <option value="Regular">Regular</option>
+                <option value="Hybrid">Hybrid</option>
               </select>
             </div>
             <div>
@@ -364,6 +379,10 @@ export default function CoursesPage() {
                           <div className="text-xs text-slate-500 flex items-center mt-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mr-1.5"></span>
                             {course.category}
+                            <span className="mx-1.5 text-slate-300">•</span>
+                            <span className="font-medium text-emerald-700">
+                              {course.modeOfEducation || "Online"}
+                            </span>
                           </div>
                         </div>
                       </div>

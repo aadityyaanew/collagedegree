@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default function CourseCard({ course }) {
   const isUG = course.level === "UG";
+  const modeOfEducation = course.modeOfEducation || "Online";
 
   return (
     <Link href={`/courses/${course.id}`} className="group block h-full">
@@ -36,6 +37,13 @@ export default function CourseCard({ course }) {
               </span>
             </div>
 
+            {/* Mode Badge */}
+            <div className="absolute top-3 right-3">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white shadow-xs">
+                {modeOfEducation}
+              </span>
+            </div>
+
             {/* Duration Tag */}
             <div className="absolute bottom-2.5 left-3">
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded-md">
@@ -46,9 +54,13 @@ export default function CourseCard({ course }) {
           </div>
 
           <div className="p-4 sm:p-5">
-            <h3 className="text-sm sm:text-base font-bold text-navy leading-snug group-hover:text-crimson transition-colors mb-2 line-clamp-1">
+            <h3 className="text-sm sm:text-base font-bold text-navy leading-snug group-hover:text-crimson transition-colors mb-1 line-clamp-1">
               {course.shortName || course.name}
             </h3>
+
+            <p className="text-[11px] font-semibold text-emerald-700 mb-2">
+              Mode of Education: {modeOfEducation}
+            </p>
 
             <p className="text-xs text-slate-500 line-clamp-2 mb-3 leading-relaxed">
               {course.description}

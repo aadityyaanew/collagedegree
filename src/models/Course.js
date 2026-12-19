@@ -4,6 +4,7 @@ const courseSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     level: { type: String, required: true }, // e.g., 'UG', 'PG'
+    modeOfEducation: { type: String, default: 'Online' }, // e.g., 'Online', 'Distance', 'Regular', 'Hybrid'
     duration: { type: String, required: true },
     description: { type: String },
     category: { type: String },
@@ -21,8 +22,12 @@ const courseSchema = new mongoose.Schema(
   }
 );
 
-// Ensure schema changes (e.g. specializations) take effect across Next.js hot reloads
-if (mongoose.models.Course && !mongoose.models.Course.schema.path('specializations')) {
+// Ensure schema changes (e.g. specializations, modeOfEducation) take effect across Next.js hot reloads
+if (
+  mongoose.models.Course &&
+  (!mongoose.models.Course.schema.path('specializations') ||
+    !mongoose.models.Course.schema.path('modeOfEducation'))
+) {
   delete mongoose.models.Course;
 }
 

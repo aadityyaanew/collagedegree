@@ -10,6 +10,7 @@ import {
   Briefcase,
   Layers,
   Clock,
+  Laptop,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -23,6 +24,7 @@ export default function CourseDetailClient({
   initialColleges = [],
 }) {
   const [course] = useState(initialCourse);
+  const modeOfEducation = course.modeOfEducation || "Online";
   const [allColleges] = useState(initialColleges);
   const [activeSection, setActiveSection] = useState("overview");
 
@@ -201,6 +203,9 @@ export default function CourseDetailClient({
                       {course.duration}
                     </span>
                   )}
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700">
+                    Mode of Education: {modeOfEducation}
+                  </span>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy tracking-tight">
@@ -226,7 +231,7 @@ export default function CourseDetailClient({
             </div>
 
             {/* Quick Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mt-6 pt-6 border-t border-slate-100">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-6 pt-6 border-t border-slate-100">
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
                   <IndianRupee className="h-4 w-4 text-emerald-600" />
@@ -249,6 +254,18 @@ export default function CourseDetailClient({
                   <p className="text-xs text-slate-500">Duration</p>
                   <p className="text-sm font-semibold text-navy">
                     {course.duration || "N/A"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="h-9 w-9 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
+                  <Laptop className="h-4 w-4 text-emerald-600" />
+                </div>
+                <div>
+                  <p className="text-xs text-slate-500">Mode of Education</p>
+                  <p className="text-sm font-semibold text-navy">
+                    {modeOfEducation}
                   </p>
                 </div>
               </div>
@@ -304,9 +321,13 @@ export default function CourseDetailClient({
           {/* Overview */}
           <section id="overview" className="scroll-mt-32">
             <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
-              <h2 className="text-lg sm:text-xl font-bold text-navy mb-3">
+              <h2 className="text-lg sm:text-xl font-bold text-navy mb-2">
                 Overview — About {course.shortName}
               </h2>
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md mb-3">
+                <Laptop className="h-3.5 w-3.5" />
+                Mode of Education: {modeOfEducation}
+              </p>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {course.description}
               </p>
