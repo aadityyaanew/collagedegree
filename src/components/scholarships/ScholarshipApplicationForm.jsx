@@ -141,13 +141,13 @@ export default function ScholarshipApplicationForm({
   ];
 
   return (
-    <section id="apply-scholarship" className="scroll-mt-20 py-14 sm:py-20 bg-slate-50">
+    <section id="apply-scholarship" className="scroll-mt-20 py-10 sm:py-20 bg-slate-50">
       <div className="container-main">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
           <p className="text-xs font-bold uppercase tracking-wider text-crimson mb-2">
             Online Application
           </p>
-          <h2 className="heading-2 mb-3">Apply for Scholarship</h2>
+          <h2 className="heading-2 mb-2.5 sm:mb-3">Apply for Scholarship</h2>
           <p className="text-body">
             Submit your details in three quick steps. Our counselling team will
             verify eligibility and contact you with your personalized support
@@ -157,7 +157,7 @@ export default function ScholarshipApplicationForm({
 
         <div className="max-w-3xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
           {submittedRef ? (
-            <div className="p-8 sm:p-12 text-center space-y-4">
+            <div className="p-6 sm:p-12 text-center space-y-4">
               <div className="h-14 w-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="h-7 w-7 text-emerald-600" />
               </div>
@@ -217,14 +217,14 @@ export default function ScholarshipApplicationForm({
                     onClick={() => {
                       if (s.n === 1 || validateStep1()) setStep(s.n);
                     }}
-                    className={`py-3.5 px-2 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 border-b-2 transition-colors cursor-pointer ${
+                    className={`py-2.5 sm:py-3.5 px-1.5 sm:px-2 text-[10px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border-b-2 transition-colors cursor-pointer ${
                       step === s.n
                         ? "border-crimson text-crimson bg-white"
                         : "border-transparent text-slate-500 hover:text-navy"
                     }`}
                   >
                     <span
-                      className={`h-5 w-5 rounded-full text-[11px] inline-flex items-center justify-center ${
+                      className={`h-5 w-5 rounded-full text-[11px] inline-flex items-center justify-center shrink-0 ${
                         step === s.n
                           ? "bg-crimson text-white"
                           : step > s.n
@@ -234,12 +234,12 @@ export default function ScholarshipApplicationForm({
                     >
                       {s.n}
                     </span>
-                    <span className="hidden sm:inline">{s.label}</span>
+                    <span className="leading-tight text-center">{s.label}</span>
                   </button>
                 ))}
               </div>
 
-              <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
+              <form onSubmit={handleSubmit} className="p-4 sm:p-8 space-y-4 sm:space-y-5">
                 {error && (
                   <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
                     <AlertCircle className="h-4 w-4 shrink-0" />

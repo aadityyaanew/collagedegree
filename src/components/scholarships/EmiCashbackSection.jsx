@@ -47,16 +47,16 @@ export default function EmiCashbackSection({ enabled = true }) {
   };
 
   return (
-    <section id="emi-cashback" className="scroll-mt-20 py-14 sm:py-20 bg-slate-50 border-t border-slate-200">
+    <section id="emi-cashback" className="scroll-mt-20 py-10 sm:py-20 bg-slate-50 border-t border-slate-200">
       <div className="container-main">
-        <div className="bg-[#441014] text-white rounded-3xl p-7 sm:p-10 lg:p-12">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-[#441014] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-12">
+          <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-rose-100 text-xs font-semibold mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-rose-100 text-xs font-semibold mb-3 sm:mb-4">
                 <Wallet className="h-3.5 w-3.5" />
                 First EMI Cashback Offer
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-3">
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-3">
                 Your Education EMI Starts Here. Your First EMI Comes Back to You!
               </h2>
               <p className="text-sm sm:text-base text-rose-100/85 leading-relaxed mb-6">
@@ -87,7 +87,7 @@ export default function EmiCashbackSection({ enabled = true }) {
 
             <div className="lg:col-span-5">
               {!showForm && !refCode ? (
-                <div className="bg-white/10 border border-white/15 rounded-2xl p-6 text-center">
+                <div className="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-6 text-center">
                   <p className="text-sm font-semibold text-white mb-2">
                     Check if your course &amp; EMI plan qualify
                   </p>

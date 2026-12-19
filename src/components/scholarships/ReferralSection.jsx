@@ -53,9 +53,9 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
   };
 
   return (
-    <section id="referral-program" className="scroll-mt-20 py-14 sm:py-20 bg-white border-t border-slate-200">
+    <section id="referral-program" className="scroll-mt-20 py-10 sm:py-20 bg-white border-t border-slate-200">
       <div className="container-main">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimson-50 border border-crimson/20 text-crimson text-xs font-semibold mb-4">
               <Gift className="h-3.5 w-3.5" />
@@ -94,7 +94,7 @@ export default function ReferralSection({ referralRewardAmount = 7000 }) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-7">
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-7">
               {refCode ? (
                 <div className="text-center py-6 space-y-3">
                   <CheckCircle2 className="h-10 w-10 text-emerald-600 mx-auto" />

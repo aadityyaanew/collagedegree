@@ -34,15 +34,15 @@ const INITIAL_ANSWERS = {
 
 function YesNoToggle({ label, value, onChange }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
-      <span className="text-sm font-medium text-navy">{label}</span>
-      <div className="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 shrink-0 self-start sm:self-auto">
+    <div className="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+      <span className="text-xs sm:text-sm font-medium text-navy leading-snug">{label}</span>
+      <div className="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 shrink-0">
         {["Yes", "No"].map((opt) => (
           <button
             key={opt}
             type="button"
             onClick={() => onChange(opt)}
-            className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+            className={`px-3 sm:px-4 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
               value === opt
                 ? opt === "Yes"
                   ? "bg-crimson text-white"
@@ -190,13 +190,13 @@ export default function EligibilityChecker({
   };
 
   return (
-    <section id="eligibility-checker" className="scroll-mt-20 py-14 sm:py-20 bg-white border-y border-slate-200">
+    <section id="eligibility-checker" className="scroll-mt-20 py-10 sm:py-20 bg-white border-y border-slate-200">
       <div className="container-main">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
           <p className="text-xs font-bold uppercase tracking-wider text-crimson mb-2">
             Interactive Tool
           </p>
-          <h2 className="heading-2 mb-3">Scholarship Eligibility Checker</h2>
+          <h2 className="heading-2 mb-2.5 sm:mb-3">Scholarship Eligibility Checker</h2>
           <p className="text-body">
             Answer a few quick questions to discover the scholarships and
             financial assistance options you may qualify for.
@@ -205,12 +205,12 @@ export default function EligibilityChecker({
 
         <div className="max-w-3xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
           {/* Progress Header */}
-          <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
+          <div className="px-4 py-3 sm:px-6 sm:py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy">
-              <span className="h-6 w-6 rounded-full bg-crimson text-white inline-flex items-center justify-center text-xs">
+              <span className="h-6 w-6 rounded-full bg-crimson text-white inline-flex items-center justify-center text-xs shrink-0">
                 {step}
               </span>
-              <span>
+              <span className="truncate">
                 {step === 1
                   ? "Basic Details & Course"
                   : step === 2
@@ -218,7 +218,7 @@ export default function EligibilityChecker({
                   : "Your Preliminary Result"}
               </span>
             </div>
-            <div className="w-28 sm:w-40 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div className="w-20 sm:w-40 h-2 bg-slate-200 rounded-full overflow-hidden shrink-0">
               <div
                 className="h-full bg-crimson transition-all duration-300"
                 style={{ width: `${(step / 3) * 100}%` }}
@@ -226,7 +226,7 @@ export default function EligibilityChecker({
             </div>
           </div>
 
-          <div className="p-6 sm:p-8">
+          <div className="p-4 sm:p-8">
             {step === 1 && (
               <div className="space-y-5">
                 {error && (
