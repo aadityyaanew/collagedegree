@@ -18,6 +18,9 @@ import {
   Briefcase,
   BookOpen,
   Star,
+  User,
+  Mail,
+  MapPin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TestimonialCard from "@/components/shared/TestimonialCard";
@@ -286,18 +289,23 @@ export default function LandingClient({ universities = [] }) {
 
               {/* Right High-Converting Lead Form */}
               <div id="lead-form" className="lg:col-span-5 scroll-mt-24">
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
-                  <div className="bg-[#441014] text-white px-6 py-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-200 flex items-center gap-1.5 mb-1">
-                      <Clock className="h-3.5 w-3.5" />
-                      Callback in under 15 minutes
-                    </p>
-                    <h2 className="text-xl font-bold leading-snug">
-                      Get Free Counselling &amp; Guidance
+                <div className="bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-300/60 overflow-hidden">
+                  {/* Premium Header */}
+                  <div className="bg-[#441014] text-white px-6 py-5">
+                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-emerald-300 mb-2.5">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>100+ Advisors Online &middot; &lt;15 min Callback</span>
+                    </div>
+                    <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">
+                      Get Free 1-on-1 Counselling
                     </h2>
+                    <p className="text-xs text-rose-100/85 mt-1">
+                      Compare universities, EMI options &amp; up to ₹50,000
+                      scholarships.
+                    </p>
                   </div>
 
-                  <div className="p-6">
+                  <div className="p-6 sm:p-7">
                     {submitted ? (
                       <div className="py-8 text-center space-y-3">
                         <div className="h-14 w-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto">
@@ -324,14 +332,14 @@ export default function LandingClient({ universities = [] }) {
                     ) : (
                       <form onSubmit={handleSubmit} className="space-y-3.5">
                         {error && (
-                          <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                          <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 font-medium">
                             {error}
                           </p>
                         )}
                         {form.university && (
-                          <div className="text-xs bg-crimson-50 border border-crimson/20 text-crimson rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                          <div className="text-xs bg-crimson-50 border border-crimson/20 text-crimson rounded-xl px-3.5 py-2 flex items-center justify-between gap-2">
                             <span className="truncate font-semibold">
-                              Selected: {form.university}
+                              University: {form.university}
                             </span>
                             <button
                               type="button"
@@ -344,66 +352,111 @@ export default function LandingClient({ universities = [] }) {
                             </button>
                           </div>
                         )}
-                        <input
-                          required
-                          type="text"
-                          value={form.name}
-                          onChange={(e) =>
-                            setForm({ ...form, name: e.target.value })
-                          }
-                          placeholder="Full Name *"
-                          className="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15"
-                        />
-                        <input
-                          required
-                          type="tel"
-                          value={form.phone}
-                          onChange={(e) =>
-                            setForm({ ...form, phone: e.target.value })
-                          }
-                          placeholder="Mobile Number (10 digits) *"
-                          className="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15"
-                        />
-                        <input
-                          type="email"
-                          value={form.email}
-                          onChange={(e) =>
-                            setForm({ ...form, email: e.target.value })
-                          }
-                          placeholder="Email Address (Optional)"
-                          className="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15"
-                        />
+
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                            Full Name *
+                          </label>
+                          <div className="relative">
+                            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                            <input
+                              required
+                              type="text"
+                              value={form.name}
+                              onChange={(e) =>
+                                setForm({ ...form, name: e.target.value })
+                              }
+                              placeholder="Enter your full name"
+                              className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 transition-all"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                            Mobile Number *
+                          </label>
+                          <div className="relative">
+                            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                            <input
+                              required
+                              type="tel"
+                              value={form.phone}
+                              onChange={(e) =>
+                                setForm({ ...form, phone: e.target.value })
+                              }
+                              placeholder="10-digit mobile number"
+                              className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 transition-all"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                            Email Address
+                          </label>
+                          <div className="relative">
+                            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                            <input
+                              type="email"
+                              value={form.email}
+                              onChange={(e) =>
+                                setForm({ ...form, email: e.target.value })
+                              }
+                              placeholder="you@example.com (optional)"
+                              className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 transition-all"
+                            />
+                          </div>
+                        </div>
+
                         <div className="grid grid-cols-2 gap-3">
-                          <select
-                            value={form.course}
-                            onChange={(e) =>
-                              setForm({ ...form, course: e.target.value })
-                            }
-                            className="w-full h-11 px-3 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15"
-                          >
-                            {COURSES.map((c) => (
-                              <option key={c.name} value={c.name}>
-                                {c.name}
-                              </option>
-                            ))}
-                            <option value="Executive MBA">Executive MBA</option>
-                            <option value="Other">Other</option>
-                          </select>
-                          <input
-                            type="text"
-                            value={form.state}
-                            onChange={(e) =>
-                              setForm({ ...form, state: e.target.value })
-                            }
-                            placeholder="City / State"
-                            className="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15"
-                          />
+                          <div>
+                            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                              Course *
+                            </label>
+                            <div className="relative">
+                              <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                              <select
+                                value={form.course}
+                                onChange={(e) =>
+                                  setForm({ ...form, course: e.target.value })
+                                }
+                                className="w-full h-11 pl-9 pr-2.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 transition-all"
+                              >
+                                {COURSES.map((c) => (
+                                  <option key={c.name} value={c.name}>
+                                    {c.name}
+                                  </option>
+                                ))}
+                                <option value="Executive MBA">Executive MBA</option>
+                                <option value="Other">Other</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                              City / State
+                            </label>
+                            <div className="relative">
+                              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                              <input
+                                type="text"
+                                value={form.state}
+                                onChange={(e) =>
+                                  setForm({ ...form, state: e.target.value })
+                                }
+                                placeholder="e.g. Delhi"
+                                className="w-full h-11 pl-9 pr-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 text-sm outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 transition-all"
+                              />
+                            </div>
+                          </div>
                         </div>
 
                         <Button
                           type="submit"
                           disabled={submitting}
-                          className="w-full h-12 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm sm:text-base shadow-sm cursor-pointer"
+                          className="w-full h-12 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm sm:text-base shadow-md shadow-crimson/20 hover:shadow-lg transition-all cursor-pointer mt-1"
                         >
                           {submitting ? (
                             <>
@@ -418,10 +471,21 @@ export default function LandingClient({ universities = [] }) {
                           )}
                         </Button>
 
-                        <p className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5 pt-1">
-                          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                          <span>No spam &middot; 100% free &amp; private</span>
-                        </p>
+                        <div className="pt-2 flex flex-col items-center gap-2 text-center">
+                          <a
+                            href={WHATSAPP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+                          >
+                            <WhatsAppIcon className="h-3.5 w-3.5 fill-emerald-600" />
+                            <span>Prefer chat? Message us on WhatsApp</span>
+                          </a>
+                          <p className="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+                            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                            <span>100% Free &middot; Zero Spam &middot; Secure</span>
+                          </p>
+                        </div>
                       </form>
                     )}
                   </div>
@@ -547,24 +611,34 @@ export default function LandingClient({ universities = [] }) {
           </div>
         </section>
 
-        {/* HIRING PARTNERS STRIP */}
-        <section className="py-12 bg-white border-b border-slate-200">
-          <div className="container-main">
-            <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-6">
-              Career Sectors &amp; Top Recruiters
+        {/* COLORFUL SLIDING HIRING PARTNERS / PLACEMENT STRIP */}
+        <section className="py-14 bg-white border-b border-slate-200 overflow-hidden">
+          <div className="container-main mb-8 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-crimson mb-2">
+              Career Outcomes &amp; Placements
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-              {RECRUITERS.map((r) => (
+            <h2 className="heading-2 mb-1">Top Recruiters &amp; Hiring Partners</h2>
+            <p className="text-sm text-slate-500">
+              Build career-ready skills recognized across leading industries.
+            </p>
+          </div>
+
+          <div className="relative overflow-hidden w-full">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-white to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-white to-transparent z-10" />
+
+            <div className="flex w-max animate-marquee hover:[animation-play-state:paused] gap-4 px-2">
+              {[...RECRUITERS, ...RECRUITERS].map((r, idx) => (
                 <div
-                  key={r.name}
-                  className="h-10 w-24 flex items-center justify-center grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition-all"
+                  key={`${r.name}-${idx}`}
+                  className="h-20 w-40 shrink-0 rounded-2xl border border-slate-200/90 bg-white shadow-xs hover:shadow-md hover:border-crimson/40 flex items-center justify-center p-4 transition-all"
                 >
                   <Image
                     src={r.logo}
                     alt={r.name}
-                    width={96}
-                    height={40}
-                    className="max-h-9 w-auto max-w-full object-contain"
+                    width={120}
+                    height={52}
+                    className="max-h-11 w-auto max-w-full object-contain"
                   />
                 </div>
               ))}

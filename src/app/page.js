@@ -17,6 +17,7 @@ import {
 import dbConnect from "@/lib/mongodb";
 import Course from "@/models/Course";
 import ExecutiveProgram from "@/models/ExecutiveProgram";
+import Mentor from "@/models/Mentor";
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -24,13 +25,15 @@ export const revalidate = 0;
 export default async function HomePage() {
   let courses = [];
   let executivePrograms = [];
+  let mentors = [];
   try {
     const conn = await dbConnect();
     if (conn) {
-      // Fetch courses and executive programs in parallel
-      const [dbCourses, dbExec] = await Promise.all([
+      // Fetch courses, executive programs, and mentors in parallel
+      const [dbCourses, dbExec, dbMentors] = await Promise.all([
         Course.find({}).lean(),
         ExecutiveProgram.find({}).sort({ order: 1, createdAt: -1 }).lean(),
+        Mentor.find({}).sort({ order: 1, createdAt: -1 }).lean(),
       ]);
       courses = dbCourses.map(c => ({
         ...c,
@@ -40,6 +43,10 @@ export default async function HomePage() {
       executivePrograms = dbExec.map(p => ({
         ...p,
         _id: p._id.toString(),
+      }));
+      mentors = dbMentors.map(m => ({
+        ...m,
+        _id: m._id.toString(),
       }));
     }
   } catch (error) {
@@ -58,7 +65,7 @@ export default async function HomePage() {
         <HowItWorksSection />
         <HiringPartnersSection />
         <ExecutiveProgramsSection initialPrograms={executivePrograms} />
-        <MentorsSection />
+        <MentorsSection initialMentors={mentors} />
         <TestimonialsSection />
         <FaqSection />
         <ContactSection />

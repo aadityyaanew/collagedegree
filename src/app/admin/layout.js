@@ -10,6 +10,7 @@ import {
   BookOpen,
   Award,
   Globe2,
+  UserCheck,
   LogOut,
   Menu,
   X,
@@ -26,6 +27,7 @@ const navigation = [
   { name: "Courses", href: "/admin/courses", icon: GraduationCap },
   { name: "Scholarships", href: "/admin/scholarships", icon: Award },
   { name: "Executive", href: "/admin/executive-programs", icon: Globe2 },
+  { name: "Mentors", href: "/admin/mentors", icon: UserCheck },
 ];
 
 export default function AdminLayout({ children }) {

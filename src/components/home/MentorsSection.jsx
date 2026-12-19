@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import {
   PhoneCall,
   Briefcase,
@@ -13,35 +12,41 @@ import {
 import SectionWrapper from "@/components/shared/SectionWrapper";
 import { Button } from "@/components/ui/button";
 
-const MENTORS = [
+const FALLBACK_MENTORS = [
   {
-    id: "m1",
+    _id: "m1",
     name: "Aaditya Verma",
-    initials: "AV",
     image: "/aboutimg.jpeg",
     experience: "8+ Years Experience",
     role: "Senior Career Advisor",
     expertise: "Online MBA, Executive Programs & Career Growth",
   },
   {
-    id: "m2",
+    _id: "m2",
     name: "Priya Sharma",
-    initials: "PS",
     image: "",
     experience: "6+ Years Experience",
     role: "Academic Counsellor",
     expertise: "BBA, BCA, B.Com & Undergraduate Admissions",
   },
   {
-    id: "m3",
+    _id: "m3",
     name: "Rohan Mehta",
-    initials: "RM",
     image: "",
     experience: "7+ Years Experience",
     role: "Tech & PG Advisor",
     expertise: "MCA, Data Science, AI/ML & Global Online Degrees",
   },
 ];
+
+function getInitials(name = "") {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join("");
+}
 
 const COURSES = [
   "MBA",
@@ -66,7 +71,11 @@ const EMPTY_FORM = {
   state: "",
 };
 
-export default function MentorsSection() {
+export default function MentorsSection({ initialMentors = [] }) {
+  const mentorsList =
+    initialMentors && initialMentors.length > 0
+      ? initialMentors
+      : FALLBACK_MENTORS;
   const [selectedMentor, setSelectedMentor] = useState("");
   const [form, setForm] = useState(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
@@ -146,9 +155,9 @@ export default function MentorsSection() {
 
         {/* Mentor Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {MENTORS.map((mentor) => (
+          {mentorsList.map((mentor) => (
             <div
-              key={mentor.id}
+              key={mentor._id || mentor.id || mentor.name}
               className={`group bg-white border rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg transition-all duration-200 flex flex-col ${
                 selectedMentor === mentor.name
                   ? "border-crimson ring-2 ring-crimson/15"
@@ -158,24 +167,24 @@ export default function MentorsSection() {
               {/* Photo */}
               <div className="relative h-60 w-full bg-slate-100 overflow-hidden">
                 {mentor.image ? (
-                  <Image
+                  <img
                     src={mentor.image}
                     alt={mentor.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-103"
+                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-103"
                   />
                 ) : (
                   <div className="h-full w-full bg-gradient-to-br from-[#441014] to-crimson flex flex-col items-center justify-center text-white">
                     <span className="h-20 w-20 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-2xl font-extrabold tracking-wide">
-                      {mentor.initials}
+                      {getInitials(mentor.name)}
                     </span>
                   </div>
                 )}
-                <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-navy text-[11px] font-bold shadow-xs inline-flex items-center gap-1">
-                  <Briefcase className="h-3 w-3 text-crimson" />
-                  {mentor.experience}
-                </span>
+                {mentor.experience && (
+                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-navy text-[11px] font-bold shadow-xs inline-flex items-center gap-1">
+                    <Briefcase className="h-3 w-3 text-crimson" />
+                    {mentor.experience}
+                  </span>
+                )}
               </div>
 
               {/* Content */}
