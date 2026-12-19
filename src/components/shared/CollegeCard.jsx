@@ -15,7 +15,12 @@ const typeColors = {
   State: "bg-cyan-50 text-cyan-700 border-cyan-200",
 };
 
-export default function CollegeCard({ college, compact = false }) {
+export default function CollegeCard({
+  college,
+  compact = false,
+  courseFee,
+  courseFeeLabel = "Course Fee",
+}) {
   const [logoError, setLogoError] = useState(false);
   const [campusError, setCampusError] = useState(false);
 
@@ -136,14 +141,25 @@ export default function CollegeCard({ college, compact = false }) {
 
               {/* Stats */}
               <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
-                <div>
-                  <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
-                    Rank
-                  </p>
-                  <p className="text-sm font-bold text-navy">
-                    #{college.nirfRanking || "—"}
-                  </p>
-                </div>
+                {courseFee !== undefined ? (
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
+                      {courseFeeLabel}
+                    </p>
+                    <p className="text-sm font-bold text-crimson">
+                      {courseFee ? formatFees(courseFee) : "On Enquiry"}
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
+                      Rank
+                    </p>
+                    <p className="text-sm font-bold text-navy">
+                      #{college.nirfRanking || "—"}
+                    </p>
+                  </div>
+                )}
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
                     Avg Pkg

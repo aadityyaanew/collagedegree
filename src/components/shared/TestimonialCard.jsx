@@ -1,36 +1,34 @@
-import Image from "next/image";
-import { Star, Quote } from "lucide-react";
+import { Quote } from "lucide-react";
+
+function getInitials(name = "") {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
 
 export default function TestimonialCard({ testimonial }) {
+  const initials = testimonial.initials || getInitials(testimonial.name);
+
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl p-6 h-full flex flex-col justify-between shadow-xs hover:shadow-md transition-all duration-200">
-      <div>
-        <div className="flex items-center justify-between mb-3">
-          <Quote className="h-5 w-5 text-crimson/30" />
-          <div className="flex items-center gap-0.5 text-amber-400">
-            {[...Array(testimonial.rating || 5)].map((_, idx) => (
-              <Star key={idx} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-            ))}
-          </div>
-        </div>
-        <p className="text-sm text-slate-600 leading-relaxed mb-5">
-          &ldquo;{testimonial.quote}&rdquo;
-        </p>
-      </div>
+    <div className="relative bg-white border border-slate-200/80 rounded-2xl p-6 h-full flex flex-col justify-between shadow-xs hover:shadow-md transition-all duration-200">
+      <Quote className="h-7 w-7 text-crimson/15 fill-crimson/15 absolute top-5 right-5 pointer-events-none" />
+
+      <p className="text-sm text-slate-700 leading-relaxed mb-6 pr-6">
+        &ldquo;{testimonial.quote}&rdquo;
+      </p>
 
       <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
-        <div className="relative h-10 w-10 rounded-full overflow-hidden shrink-0 border-2 border-slate-100 shadow-2xs">
-          <Image
-            src={testimonial.avatar || "/campus-placeholder.jpg"}
-            alt={testimonial.name}
-            fill
-            sizes="40px"
-            className="object-cover"
-          />
+        <div className="h-10 w-10 rounded-full shrink-0 bg-gradient-to-br from-rose-500 to-crimson-dark flex items-center justify-center text-white text-xs font-bold tracking-wide shadow-xs">
+          {initials}
         </div>
-        <div>
-          <p className="text-sm font-bold text-navy leading-snug">{testimonial.name}</p>
-          <p className="text-xs text-slate-500">
+        <div className="min-w-0">
+          <p className="text-sm font-bold text-navy leading-snug truncate">
+            {testimonial.name}
+          </p>
+          <p className="text-xs text-slate-500 truncate">
             {testimonial.course} &middot; {testimonial.college}
           </p>
         </div>

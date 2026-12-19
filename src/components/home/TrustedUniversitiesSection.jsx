@@ -20,7 +20,7 @@ export default function TrustedUniversitiesSection() {
           setUnivList(data);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   // Initial 12 cards match the 3 rows x 4 cols layout shown in reference
@@ -129,20 +129,10 @@ export default function TrustedUniversitiesSection() {
                 </>
               ) : (
                 <>
-                  View All {univList.length} Universities{" "}
+                  View All Universities{" "}
                   <ChevronDown className="ml-1.5 h-4 w-4" />
                 </>
               )}
-            </Button>
-
-            <Button
-              asChild
-              className="bg-crimson hover:bg-crimson-dark text-white font-bold text-sm rounded-xl px-6 h-11 shadow-md shadow-crimson/20 transition-all hover:shadow-lg hover:shadow-crimson/30 active:scale-98"
-            >
-              <Link href="/colleges">
-                Explore Full Directory
-                <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Link>
             </Button>
           </div>
         )}

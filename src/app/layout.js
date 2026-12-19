@@ -4,6 +4,7 @@ import { Geist_Mono } from "next/font/google";
 import NavigationProgressBar from "@/components/layout/NavigationProgressBar";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import LeadPopupModal from "@/components/shared/LeadPopupModal";
+import MicrosoftClarity from "@/components/shared/MicrosoftClarity";
 import { getOrganizationSchema, getWebSiteSchema } from "@/lib/schema";
 import "./globals.css";
 
@@ -138,6 +139,7 @@ export default async function RootLayout({ children }) {
           <NavigationProgressBar />
         </Suspense>
         {children}
+        <MicrosoftClarity />
         <LeadPopupModal />
         <MobileBottomNav />
       </body>

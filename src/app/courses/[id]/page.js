@@ -61,13 +61,13 @@ export async function generateMetadata({ params }) {
 
   const { course } = data;
   const title = `${course.name} (${course.shortName || course.name}) — Duration, Fees, Eligibility & Top Colleges`;
-  const exams = course.eligibilityExams?.length
-    ? `Exams: ${course.eligibilityExams.slice(0, 3).join(", ")}. `
+  const specs = course.specializations?.length
+    ? `Specializations: ${course.specializations.slice(0, 3).join(", ")}. `
     : "";
   const fees = course.avgFees
     ? `Avg fees ${(course.avgFees / 100000).toFixed(1)} Lakhs. `
     : "";
-  const description = `${course.name} (${course.level} Degree): ${exams}${fees}Explore syllabus, top career pathways, and leading colleges offering ${course.shortName} in India.`;
+  const description = `${course.name} (${course.level} Degree): ${specs}${fees}Explore syllabus, top career pathways, and leading colleges offering ${course.shortName} in India.`;
   const canonicalUrl = `/courses/${course.slug || id}`;
   const ogImage = course.image?.startsWith("http")
     ? course.image
@@ -85,7 +85,7 @@ export async function generateMetadata({ params }) {
       `${course.name} syllabus`,
       `${course.level} courses in India`,
       ...(course.careers || []),
-      ...(course.eligibilityExams || []),
+      ...(course.specializations || []),
     ],
     alternates: {
       canonical: canonicalUrl,

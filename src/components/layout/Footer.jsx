@@ -62,7 +62,7 @@ const socialIcons = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0B132B] text-slate-300 border-t border-slate-800/80 relative z-10 pb-20 lg:pb-0">
+    <footer className="bg-[#441014] text-rose-100 border-t border-white/10 relative z-10 pb-20 lg:pb-0">
       {/* Main Footer Content */}
       <div className="container-main py-10 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -80,38 +80,38 @@ export default function Footer() {
                   priority
                 />
               </Link>
-              <p className="text-sm text-slate-400 leading-relaxed mb-5 max-w-sm">
+              <p className="text-sm text-rose-100/80 leading-relaxed mb-5 max-w-sm">
                 Smart Decisions, Brighter Futures. India&apos;s most comprehensive
                 college and course comparison platform helping students make
                 confident, data-driven decisions.
               </p>
 
               {/* Trust Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/60 text-xs text-slate-300 mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-white mb-6">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                 </span>
                 <span>Trusted by 50,000+ students across India</span>
               </div>
             </div>
 
             {/* Direct Contact Links */}
-            <div className="space-y-2.5 pt-4 border-t border-slate-800/80 text-sm">
+            <div className="space-y-2.5 pt-4 border-t border-white/15 text-sm">
               <a
                 href="mailto:info@comparedegree.com"
-                className="group flex items-center gap-2.5 text-slate-400 hover:text-white transition-colors"
+                className="group flex items-center gap-2.5 text-rose-100/85 hover:text-white transition-colors"
               >
-                <div className="h-7 w-7 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 group-hover:bg-crimson group-hover:text-white transition-colors">
+                <div className="h-7 w-7 rounded-lg bg-white/10 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#441014] transition-colors">
                   <Mail className="h-3.5 w-3.5" />
                 </div>
                 <span>info@comparedegree.com</span>
               </a>
               <a
                 href="tel:+918377959878"
-                className="group flex items-center gap-2.5 text-slate-400 hover:text-white transition-colors"
+                className="group flex items-center gap-2.5 text-rose-100/85 hover:text-white transition-colors"
               >
-                <div className="h-7 w-7 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 group-hover:bg-crimson group-hover:text-white transition-colors">
+                <div className="h-7 w-7 rounded-lg bg-white/10 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#441014] transition-colors">
                   <Phone className="h-3.5 w-3.5" />
                 </div>
                 <span>+91 8377959878</span>
@@ -120,7 +120,7 @@ export default function Footer() {
           </div>
 
           {/* Links Columns (takes 8 columns on lg) */}
-          <div className="lg:col-span-8 grid grid-cols-2 gap-6 sm:gap-8">
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
             {/* Company Links */}
             <div>
               <h3 className="text-xs font-bold text-white tracking-wider uppercase mb-4">
@@ -131,7 +131,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-400 hover:text-white hover:translate-x-0.5 inline-flex items-center transition-all duration-150"
+                      className="text-sm text-rose-100/80 hover:text-white hover:translate-x-0.5 inline-flex items-center transition-all duration-150"
                     >
                       {link.label}
                     </Link>
@@ -150,7 +150,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-400 hover:text-white hover:translate-x-0.5 inline-flex items-center transition-all duration-150"
+                      className="text-sm text-rose-100/80 hover:text-white hover:translate-x-0.5 inline-flex items-center transition-all duration-150"
                     >
                       {link.label}
                     </Link>
@@ -169,7 +169,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-400 hover:text-white hover:translate-x-0.5 inline-flex items-center transition-all duration-150"
+                      className="text-sm text-rose-100/80 hover:text-white hover:translate-x-0.5 inline-flex items-center transition-all duration-150"
                     >
                       {link.label}
                     </Link>
@@ -188,7 +188,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-400 hover:text-white hover:translate-x-0.5 inline-flex items-center transition-all duration-150"
+                      className="text-sm text-rose-100/80 hover:text-white hover:translate-x-0.5 inline-flex items-center transition-all duration-150"
                     >
                       {link.label}
                     </Link>
@@ -201,9 +201,9 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-slate-800/80 bg-slate-950/60">
+      <div className="border-t border-white/15 bg-black/15">
         <div className="container-main py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-500 text-center sm:text-left">
+          <p className="text-xs text-rose-100/75 text-center sm:text-left">
             &copy; {new Date().getFullYear()} Growhys Innovations Private Limited. All rights reserved.
           </p>
 
@@ -217,7 +217,7 @@ export default function Footer() {
                 title={social.name}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-8 w-8 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-slate-400 hover:text-white hover:bg-crimson hover:border-crimson transition-all duration-200"
+                className="h-8 w-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white hover:text-[#441014] hover:border-white transition-all duration-200"
               >
                 {social.icon}
               </a>

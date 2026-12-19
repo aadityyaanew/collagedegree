@@ -150,7 +150,7 @@ export default function LeadPopupModal() {
         }, 1500);
       }
 
-      // 2. 25-Second Interval Popup (Re-appears 25s after closing)
+      // 2. 120-Second Interval Popup (Re-appears 120s after closing)
       const intervalTimer = setInterval(() => {
         const isSub = localStorage.getItem("cc_lead_submitted") === "true";
         if (isSub) return;
@@ -158,7 +158,7 @@ export default function LeadPopupModal() {
         const lastClosed = sessionStorage.getItem("cc_lead_last_closed");
         if (lastClosed) {
           const timePassed = Date.now() - parseInt(lastClosed, 10);
-          if (timePassed >= 25000) {
+          if (timePassed >= 120000) {
             setIsOpen((prev) => {
               if (!prev) {
                 sessionStorage.removeItem("cc_lead_last_closed");
@@ -276,9 +276,6 @@ export default function LeadPopupModal() {
               transition={{ type: "spring", duration: 0.45, bounce: 0.15 }}
               className="relative w-full max-w-md sm:max-w-lg bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-100 overflow-hidden z-10 my-auto max-h-[92vh] flex flex-col"
             >
-              {/* Header Crimson Top Bar */}
-              <div className="h-1 sm:h-1.5 bg-crimson shrink-0" />
-
               {/* Close Button */}
               {(!isMandatory || isSubmitted) && (
                 <button

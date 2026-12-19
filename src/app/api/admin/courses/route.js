@@ -84,7 +84,11 @@ export async function PUT(request) {
       return NextResponse.json({ error: 'Missing id' }, { status: 400, headers: noCacheHeaders });
     }
 
-    const updatedCourse = await Course.findByIdAndUpdate(id, updateData, { new: true });
+    const updatedCourse = await Course.findByIdAndUpdate(
+      id,
+      { $set: updateData },
+      { new: true, runValidators: true }
+    );
 
     revalidatePath('/');
     revalidatePath('/courses');

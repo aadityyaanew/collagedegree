@@ -12,7 +12,7 @@ const courseSchema = new mongoose.Schema(
     avgFees: { type: Number },
     image: { type: String },
     topColleges: [{ type: String }],
-    eligibilityExams: [{ type: String }],
+    specializations: [{ type: String }],
     subjects: [{ type: String }],
     careers: [{ type: String }],
   },
@@ -20,5 +20,10 @@ const courseSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+// Ensure schema changes (e.g. specializations) take effect across Next.js hot reloads
+if (mongoose.models.Course && !mongoose.models.Course.schema.path('specializations')) {
+  delete mongoose.models.Course;
+}
 
 export default mongoose.models.Course || mongoose.model('Course', courseSchema);

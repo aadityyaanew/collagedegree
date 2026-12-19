@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, ArrowRight, Building2, BookOpen, Command, X } from "lucide-react";
+import { Search, ArrowRight, Building2, BookOpen, X } from "lucide-react";
 import { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -51,11 +51,11 @@ export default function SearchBar({ className = "", variant = "hero" }) {
       }
       return [];
     }
-    
+
     // Search courses locally
     const q = query.toLowerCase();
-    return dbCourses.filter(c => 
-      c.name?.toLowerCase().includes(q) || 
+    return dbCourses.filter(c =>
+      c.name?.toLowerCase().includes(q) ||
       c.shortName?.toLowerCase().includes(q)
     ).slice(0, 5);
   }, [query, activeTab, dbCourses, dbColleges]);
@@ -93,11 +93,10 @@ export default function SearchBar({ className = "", variant = "hero" }) {
     <div ref={containerRef} className={`relative ${className}`}>
       {/* Outer Glow Wrapper */}
       <div
-        className={`group relative rounded-2xl transition-all duration-300 ${
-          isHero
+        className={`group relative rounded-2xl transition-all duration-300 ${isHero
             ? "p-[1px] bg-gradient-to-r from-slate-200 via-rose-200/60 to-slate-200 focus-within:from-crimson focus-within:via-rose-500 focus-within:to-crimson shadow-xl shadow-slate-200/50 focus-within:shadow-crimson/15"
             : "border border-slate-200 rounded-xl shadow-sm"
-        }`}
+          }`}
       >
         <div className="relative flex items-center bg-white rounded-[15px] px-2 py-1.5 sm:px-3 sm:py-2">
           {/* Integrated Segmented Switch */}
@@ -108,11 +107,10 @@ export default function SearchBar({ className = "", variant = "hero" }) {
                 setActiveTab("colleges");
                 inputRef.current?.focus();
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                activeTab === "colleges"
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${activeTab === "colleges"
                   ? "bg-white text-navy shadow-sm"
                   : "text-slate-500 hover:text-navy"
-              }`}
+                }`}
             >
               <Building2 className="h-3.5 w-3.5 text-crimson" />
               <span>Colleges</span>
@@ -123,11 +121,10 @@ export default function SearchBar({ className = "", variant = "hero" }) {
                 setActiveTab("courses");
                 inputRef.current?.focus();
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                activeTab === "courses"
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${activeTab === "courses"
                   ? "bg-white text-navy shadow-sm"
                   : "text-slate-500 hover:text-navy"
-              }`}
+                }`}
             >
               <BookOpen className="h-3.5 w-3.5 text-blue-600" />
               <span>Courses</span>
@@ -148,8 +145,8 @@ export default function SearchBar({ className = "", variant = "hero" }) {
               onFocus={() => setShowResults(true)}
               placeholder={
                 activeTab === "colleges"
-                  ? "Search colleges (e.g. Amity, LPU...)"
-                  : "Search courses (e.g. MBA, B.Tech...)"
+                  ? "Search colleges"
+                  : "Search courses"
               }
               className="w-full min-w-0 bg-transparent outline-none text-navy text-sm placeholder:text-slate-400 py-1.5 pr-1 font-medium"
             />
@@ -164,12 +161,6 @@ export default function SearchBar({ className = "", variant = "hero" }) {
             )}
           </div>
 
-          {/* Keyboard Shortcut cue */}
-          <div className="hidden md:flex items-center gap-1.5 pl-2 border-l border-slate-100 shrink-0">
-            <kbd className="inline-flex items-center gap-0.5 px-2 py-1 text-[11px] font-mono text-slate-400 bg-slate-50 border border-slate-200 rounded-md">
-              <Command className="h-3 w-3" /> K
-            </kbd>
-          </div>
         </div>
       </div>
 

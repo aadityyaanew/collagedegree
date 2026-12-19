@@ -8,6 +8,7 @@ import {
   Building2,
   GraduationCap,
   BookOpen,
+  Award,
   LogOut,
   Menu,
   X,
@@ -22,6 +23,7 @@ const navigation = [
   { name: "Blogs", href: "/admin/blogs", icon: BookOpen },
   { name: "Colleges", href: "/admin/colleges", icon: Building2 },
   { name: "Courses", href: "/admin/courses", icon: GraduationCap },
+  { name: "Scholarships", href: "/admin/scholarships", icon: Award },
 ];
 
 export default function AdminLayout({ children }) {

@@ -175,7 +175,7 @@ export default function HeroSection() {
               </motion.p>
 
               {/* Search */}
-              <motion.div variants={fadeUp} custom={3} className="mb-6 max-w-xl">
+              <motion.div variants={fadeUp} custom={3} className="mb-6 max-w-md">
                 <SearchBar variant="hero" />
               </motion.div>
 

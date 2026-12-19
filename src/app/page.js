@@ -7,6 +7,7 @@ import {
   ExploreCoursesSection,
   HowItWorksSection,
   TestimonialsSection,
+  FaqSection,
   ContactSection,
   DegreeComparisonSection,
 } from "@/components/home";
@@ -17,14 +18,21 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function HomePage() {
-  await dbConnect();
-  // Fetch courses and serialize them for the client component
-  const dbCourses = await Course.find({}).lean();
-  const courses = dbCourses.map(c => ({
-    ...c,
-    _id: c._id.toString(),
-    id: c.slug, // mapping for the frontend to use
-  }));
+  let courses = [];
+  try {
+    const conn = await dbConnect();
+    if (conn) {
+      // Fetch courses and serialize them for the client component
+      const dbCourses = await Course.find({}).lean();
+      courses = dbCourses.map(c => ({
+        ...c,
+        _id: c._id.toString(),
+        id: c.slug, // mapping for the frontend to use
+      }));
+    }
+  } catch (error) {
+    console.error("Failed to fetch courses on HomePage:", error);
+  }
 
   return (
     <>
@@ -37,6 +45,7 @@ export default async function HomePage() {
         <DegreeComparisonSection />
         <HowItWorksSection />
         <TestimonialsSection />
+        <FaqSection />
         <ContactSection />
       </main>
       <Footer />

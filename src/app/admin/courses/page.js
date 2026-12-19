@@ -24,7 +24,7 @@ export default function CoursesPage() {
     avgFees: "",
     image: "",
     topColleges: "",
-    eligibilityExams: "",
+    specializations: "",
     subjects: "",
     careers: "",
   });
@@ -69,7 +69,7 @@ export default function CoursesPage() {
         ...formData,
         avgFees: Number(formData.avgFees) || undefined,
         topColleges: parseArray(formData.topColleges),
-        eligibilityExams: parseArray(formData.eligibilityExams),
+        specializations: parseArray(formData.specializations),
         subjects: parseArray(formData.subjects),
         careers: parseArray(formData.careers),
       };
@@ -108,7 +108,7 @@ export default function CoursesPage() {
       avgFees: course.avgFees || "",
       image: course.image || "",
       topColleges: formatArray(course.topColleges),
-      eligibilityExams: formatArray(course.eligibilityExams),
+      specializations: formatArray(course.specializations),
       subjects: formatArray(course.subjects),
       careers: formatArray(course.careers),
     });
@@ -122,7 +122,7 @@ export default function CoursesPage() {
     setEditingId(null);
     setFormData({ 
       name: "", slug: "", shortName: "", description: "", level: "UG", duration: "", category: "",
-      avgFees: "", image: "", topColleges: "", eligibilityExams: "", subjects: "", careers: ""
+      avgFees: "", image: "", topColleges: "", specializations: "", subjects: "", careers: ""
     });
   };
 
@@ -288,13 +288,13 @@ export default function CoursesPage() {
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Eligibility Exams (Comma separated)</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">Specializations (Comma separated)</label>
               <input 
                 type="text" 
                 className="w-full rounded-xl border border-slate-200 py-2.5 px-4 focus:ring-2 focus:ring-crimson/20 focus:border-crimson outline-none transition-all bg-slate-50 focus:bg-white" 
-                placeholder="JEE Main, BITSAT"
-                value={formData.eligibilityExams}
-                onChange={e => setFormData({...formData, eligibilityExams: e.target.value})}
+                placeholder="Finance, Marketing, Human Resources, Business Analytics"
+                value={formData.specializations}
+                onChange={e => setFormData({...formData, specializations: e.target.value})}
               />
             </div>
             <div className="md:col-span-2">
