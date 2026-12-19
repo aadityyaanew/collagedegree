@@ -141,7 +141,11 @@ export default function CourseAdvisorChatbot() {
     }
   };
 
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/login")) {
+  if (
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/login") ||
+    pathname?.startsWith("/career-studio")
+  ) {
     return null;
   }
 
