@@ -63,6 +63,22 @@ const leadSchema = new mongoose.Schema(
       enum: ['New', 'Contacted', 'Closed'],
       default: 'New',
     },
+    cmsSynced: {
+      type: Boolean,
+      default: false,
+    },
+    cmsLeadId: {
+      type: String,
+      default: '',
+    },
+    cmsSyncError: {
+      type: String,
+      default: '',
+    },
+    cmsSyncedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,

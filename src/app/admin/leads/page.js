@@ -27,6 +27,7 @@ import {
   BookOpen,
   Compass,
   ExternalLink,
+  RefreshCw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -48,6 +49,8 @@ export default function LeadsPage() {
   const [sourceFilter, setSourceFilter] = useState("all");
   const [selectedLead, setSelectedLead] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [syncingAll, setSyncingAll] = useState(false);
+  const [syncingId, setSyncingId] = useState(null);
 
   useEffect(() => {
     fetchLeads();
@@ -83,6 +86,27 @@ export default function LeadsPage() {
       }
     } catch (error) {
       console.error("Failed to update status");
+    }
+  };
+
+  const handleSyncToCms = async (id = null) => {
+    if (id) setSyncingId(id);
+    else setSyncingAll(true);
+
+    try {
+      const res = await fetch("/api/admin/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(id ? { id } : {}),
+      });
+      if (res.ok) {
+        await fetchLeads();
+      }
+    } catch (error) {
+      console.error("Failed to sync lead(s) to CRM:", error);
+    } finally {
+      setSyncingId(null);
+      setSyncingAll(false);
     }
   };
 
@@ -324,6 +348,18 @@ export default function LeadsPage() {
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
               {leads.length} Total
             </span>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={syncingAll}
+              onClick={() => handleSyncToCms(null)}
+              className="ml-2 h-7 text-xs"
+              title="Push unsynced leads to CMS CRM"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 mr-1 ${syncingAll ? "animate-spin" : ""}`} />
+              {syncingAll ? "Syncing..." : "Sync to CRM"}
+            </Button>
           </div>
           <p className="text-sm text-slate-500 mt-1">
             Manage student counselling requests and view full Course Advisor step answers.
@@ -479,6 +515,24 @@ export default function LeadsPage() {
                       {/* 6. Actions */}
                       <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-end gap-1">
+                          {lead.cmsSynced ? (
+                            <span
+                              className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mr-1"
+                              title={lead.cmsLeadId ? `Synced to CMS (${lead.cmsLeadId})` : "Synced to CMS"}
+                            >
+                              CRM
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              disabled={syncingId === lead._id}
+                              onClick={() => handleSyncToCms(lead._id)}
+                              className="p-1.5 text-amber-600 hover:text-amber-700 hover:bg-amber-50 rounded-lg transition-colors"
+                              title={lead.cmsSyncError ? `Retry CRM Sync (${lead.cmsSyncError})` : "Sync Lead to CMS CRM"}
+                            >
+                              <RefreshCw className={`h-4 w-4 ${syncingId === lead._id ? "animate-spin" : ""}`} />
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() => setSelectedLead(lead)}

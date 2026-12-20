@@ -5,6 +5,7 @@ import ScholarshipApplication from "@/models/ScholarshipApplication";
 import Lead from "@/models/Lead";
 import { generateReferenceNumber } from "@/lib/scholarshipDefaults";
 import { notifyAdmin } from "@/lib/adminNotify";
+import { syncLeadToCms } from "@/lib/cmsSync";
 
 export const dynamic = "force-dynamic";
 
@@ -112,7 +113,7 @@ export async function POST(request) {
           ? "EMI Cashback Offer"
           : "Scholarship Application";
 
-      await Lead.create({
+      const createdLead = await Lead.create({
         name,
         phone,
         email: (body.email || "").trim().toLowerCase(),
@@ -131,6 +132,7 @@ export async function POST(request) {
           preferredTime: application.preferredTime,
         },
       });
+      await syncLeadToCms(createdLead);
     } catch (leadErr) {
       console.warn("Lead CRM sync skipped:", leadErr?.message);
     }

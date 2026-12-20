@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import dbConnect from '@/lib/mongodb';
 import Lead from '@/models/Lead';
+import { syncLeadToCms, syncUnsyncedLeads } from '@/lib/cmsSync';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -15,6 +16,7 @@ const noCacheHeaders = {
 export async function GET() {
   try {
     await dbConnect();
+    await syncUnsyncedLeads({ limit: 15 });
     const leads = await Lead.find({}).sort({ createdAt: -1 });
     return NextResponse.json(leads, { headers: noCacheHeaders });
   } catch (error) {
@@ -78,6 +80,35 @@ export async function DELETE(request) {
     console.error('Error deleting lead:', error);
     return NextResponse.json(
       { error: 'Failed to delete lead' },
+      { status: 500, headers: noCacheHeaders }
+    );
+  }
+}
+
+export async function POST(request) {
+  try {
+    await dbConnect();
+    const body = await request.json().catch(() => ({}));
+
+    if (body.id) {
+      const lead = await Lead.findById(body.id);
+      if (!lead) {
+        return NextResponse.json({ error: 'Lead not found' }, { status: 404, headers: noCacheHeaders });
+      }
+      const result = await syncLeadToCms(lead);
+      return NextResponse.json({ ...result, lead }, { status: result.success ? 200 : 502, headers: noCacheHeaders });
+    }
+
+    const summary = await syncUnsyncedLeads({ limit: 50, force: true });
+
+    return NextResponse.json(
+      summary,
+      { headers: noCacheHeaders }
+    );
+  } catch (error) {
+    console.error('Error syncing leads to CMS:', error);
+    return NextResponse.json(
+      { error: 'Failed to sync leads to CMS' },
       { status: 500, headers: noCacheHeaders }
     );
   }

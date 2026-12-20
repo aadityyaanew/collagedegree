@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import dbConnect from "@/lib/mongodb";
 import Lead from "@/models/Lead";
 import { notifyAdmin } from "@/lib/adminNotify";
+import { syncLeadToCms } from "@/lib/cmsSync";
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -59,6 +60,8 @@ export async function POST(request) {
     });
 
     await lead.save();
+
+    await syncLeadToCms(lead);
 
     await notifyAdmin({
       subject: `[New Lead] ${lead.name} — ${lead.preferredCourse}`,
