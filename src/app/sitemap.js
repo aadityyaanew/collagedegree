@@ -53,6 +53,18 @@ export default async function sitemap() {
       priority: 0.75,
     },
     {
+      url: `${SITE_URL}/career-studio`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/partner-with-us`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/about`,
       lastModified: currentDate,
       changeFrequency: 'monthly',

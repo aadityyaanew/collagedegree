@@ -12,6 +12,7 @@ import {
   Globe2,
   UserCheck,
   Sparkles,
+  Handshake,
   LogOut,
   Menu,
   X,
@@ -30,6 +31,7 @@ const navigation = [
   { name: "Executive", href: "/admin/executive-programs", icon: Globe2 },
   { name: "Mentors", href: "/admin/mentors", icon: UserCheck },
   { name: "Career Studio", href: "/admin/career-studio", icon: Sparkles },
+  { name: "Partners", href: "/admin/partners", icon: Handshake },
 ];
 
 export default function AdminLayout({ children }) {

@@ -5,6 +5,7 @@ import { Mail, Phone, MapPin, ArrowUpRight, ShieldCheck, Heart } from "lucide-re
 const footerLinks = {
   company: [
     { label: "About Us", href: "/about" },
+    { label: "Partner With Us", href: "/partner-with-us" },
     { label: "Contact Us", href: "/contact" },
     { label: "Why Compare Degree", href: "/about" },
     { label: "Student Reviews", href: "/#testimonials" },
@@ -18,9 +19,10 @@ const footerLinks = {
   resources: [
     { label: "Blog & Guides", href: "/blog" },
     { label: "Free Counselling", href: "/contact" },
+    { label: "Career Studio", href: "/career-studio" },
     { label: "Course Advisor", href: "/course-finder" },
-    { label: "College Predictor", href: "/course-finder" },
-    { label: "Admission Guidance", href: "/contact" },
+    { label: "CMS Portal Login", href: "https://cms.comparedegree.com" },
+    { label: "APS Portal Login", href: "https://aps.comparedegree.com" },
   ],
   legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },

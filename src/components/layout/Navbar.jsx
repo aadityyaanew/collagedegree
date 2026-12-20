@@ -62,13 +62,13 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => openLeadModal()}
-                className="px-3.5 py-2 text-sm font-semibold text-slate-900 hover:text-crimson transition-colors rounded-md hover:bg-slate-50"
+                className="px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-semibold text-slate-900 hover:text-crimson transition-colors rounded-md hover:bg-slate-50 whitespace-nowrap"
               >
                 {link.label}
               </Link>

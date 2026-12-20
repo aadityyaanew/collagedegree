@@ -172,18 +172,20 @@ export default function MentorsSection({ initialMentors = [] }) {
             </span>
           </div>
         )}
-        {mentor.experience && (
-          <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-navy text-[11px] font-bold shadow-xs inline-flex items-center gap-1">
-            <Briefcase className="h-3 w-3 text-crimson" />
-            {mentor.experience}
-          </span>
-        )}
       </div>
 
       {/* Content */}
       <div className="p-6 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="text-lg font-extrabold text-navy">{mentor.name}</h3>
+          <div className="flex items-center justify-between gap-2 flex-wrap mb-0.5">
+            <h3 className="text-lg font-extrabold text-navy">{mentor.name}</h3>
+            {mentor.experience && (
+              <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-navy text-[11px] font-bold inline-flex items-center gap-1 shrink-0">
+                <Briefcase className="h-3 w-3 text-crimson" />
+                {mentor.experience}
+              </span>
+            )}
+          </div>
           <p className="text-xs font-semibold text-crimson mb-3">
             {mentor.role}
           </p>
