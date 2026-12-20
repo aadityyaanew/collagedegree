@@ -21,6 +21,10 @@ const studentSchema = new mongoose.Schema(
     consentGiven: { type: Boolean, default: true },
     role: { type: String, default: 'student' },
     lastActiveAt: { type: Date, default: Date.now },
+    cmsSynced: { type: Boolean, default: false },
+    cmsLeadId: { type: String, default: '' },
+    cmsSyncError: { type: String, default: '' },
+    cmsSyncedAt: { type: Date, default: null },
   },
   { timestamps: true }
 );

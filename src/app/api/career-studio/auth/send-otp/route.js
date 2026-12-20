@@ -26,10 +26,18 @@ export async function POST(request) {
 
     const body = await request.json();
     const email = String(body.email || '').trim().toLowerCase();
+    const phone = String(body.phone || '').trim();
     const purpose = body.purpose === 'signup' ? 'signup' : 'login';
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+    }
+
+    if (purpose === 'signup' && phone.replace(/\D/g, '').length < 10) {
+      return NextResponse.json(
+        { error: 'Please enter a valid 10-digit phone number.' },
+        { status: 400 }
+      );
     }
 
     await dbConnect();

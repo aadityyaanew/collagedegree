@@ -53,6 +53,10 @@ export default function AuthScreen({ onAuthenticated }) {
         setError("Please enter your full name.");
         return;
       }
+      if (form.phone.replace(/\D/g, "").length < 10) {
+        setError("Please enter a valid 10-digit phone number.");
+        return;
+      }
       if (form.password.length < 6) {
         setError("Password must be at least 6 characters.");
         return;
@@ -64,7 +68,7 @@ export default function AuthScreen({ onAuthenticated }) {
       const res = await fetch("/api/career-studio/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.email, purpose }),
+        body: JSON.stringify({ email: form.email, phone: form.phone, purpose }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -427,9 +431,10 @@ export default function AuthScreen({ onAuthenticated }) {
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Phone (optional)
+                      Phone number *
                     </label>
                     <input
+                      required
                       type="tel"
                       placeholder="10-digit mobile"
                       value={form.phone}

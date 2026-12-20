@@ -1,4 +1,5 @@
 import Lead from "@/models/Lead";
+import Student from "@/models/Student";
 
 let isSyncingBatch = false;
 let lastBatchSyncAt = 0;
@@ -36,24 +37,30 @@ export async function syncLeadToCms(lead) {
   const cmsBaseUrl = (process.env.CMS_API_URL || "https://cms.comparedegree.com").replace(/\/+$/, "");
   const webhookSecret = process.env.CMS_WEBHOOK_SECRET || "";
 
+  const plain = typeof lead?.toObject === "function" ? lead.toObject() : lead;
+
   const payload = {
     externalId: lead._id ? String(lead._id) : undefined,
     name: lead.name,
     mobile: lead.phone,
     email: lead.email || "",
-    course: lead.preferredCourse || "General Counselling",
+    course: lead.preferredCourse || (lead.targetRole ? `Career Studio - ${lead.targetRole}` : "General Counselling"),
     college: lead.answersSummary?.university || "",
     city: lead.city || "",
     state: lead.state || "",
-    education: lead.education || "",
+    education: lead.education || lead.currentQualification || "",
     stream: lead.stream || "",
     percentage: lead.percentage || "",
     workingStatus: lead.workingStatus || "",
     budget: lead.budget || "",
     source: "comparedegree portel",
-    originalSource: lead.source || "Website Lead Form",
+    originalSource: lead.source || (lead.targetRole || lead.currentQualification ? "Career Studio Signup" : "Website Lead Form"),
     status: "New Lead",
-    notes: buildCmsNotes(lead),
+    notes: buildCmsNotes({
+      ...plain,
+      source: lead.source || (lead.targetRole || lead.currentQualification ? "Career Studio Signup" : "Website Lead Form"),
+      education: lead.education || lead.currentQualification || "",
+    }),
     punchDate: lead.createdAt ? new Date(lead.createdAt).toISOString() : new Date().toISOString(),
     createdAt: lead.createdAt ? new Date(lead.createdAt).toISOString() : new Date().toISOString(),
   };
@@ -149,10 +156,17 @@ export async function syncUnsyncedLeads({ limit = 20, force = false } = {}) {
       .sort({ createdAt: -1 })
       .limit(limit);
 
+    const unsyncedStudents = await Student.find({
+      cmsSynced: { $ne: true },
+      phone: { $exists: true, $ne: "" },
+    })
+      .sort({ createdAt: -1 })
+      .limit(limit);
+
     let syncedCount = 0;
     let failedCount = 0;
 
-    for (const lead of unsynced) {
+    for (const lead of [...unsynced, ...unsyncedStudents]) {
       const res = await syncLeadToCms(lead);
       if (res.success) syncedCount++;
       else failedCount++;
@@ -160,7 +174,7 @@ export async function syncUnsyncedLeads({ limit = 20, force = false } = {}) {
 
     return {
       success: true,
-      total: unsynced.length,
+      total: unsynced.length + unsyncedStudents.length,
       syncedCount,
       failedCount,
     };

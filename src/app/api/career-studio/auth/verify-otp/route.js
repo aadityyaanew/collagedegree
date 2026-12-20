@@ -9,6 +9,7 @@ import {
   STUDENT_COOKIE_NAME,
 } from '@/lib/studentAuth';
 import { notifyAdmin } from '@/lib/adminNotify';
+import { syncLeadToCms } from '@/lib/cmsSync';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,10 +80,17 @@ export async function POST(request) {
       }
 
       const name = String(body.name || '').trim();
+      const phone = String(body.phone || '').trim();
       const password = String(body.password || '');
       if (!name || password.length < 6) {
         return NextResponse.json(
           { error: 'Full name and password (min 6 characters) are required to complete sign-up.' },
+          { status: 400 }
+        );
+      }
+      if (phone.replace(/\D/g, '').length < 10) {
+        return NextResponse.json(
+          { error: 'Please enter a valid 10-digit phone number.' },
           { status: 400 }
         );
       }
@@ -91,7 +99,7 @@ export async function POST(request) {
       student = await Student.create({
         name,
         email,
-        phone: String(body.phone || '').trim(),
+        phone,
         passwordHash: hashPassword(password),
         currentQualification: String(body.currentQualification || 'Graduate'),
         targetRole: String(body.targetRole || 'Data Analyst'),
@@ -99,6 +107,8 @@ export async function POST(request) {
         consentGiven: Boolean(body.consentGiven !== false),
         lastActiveAt: new Date(),
       });
+
+      await syncLeadToCms(student);
 
       await notifyAdmin({
         subject: `[Career Studio Signup] ${student.name}`,
