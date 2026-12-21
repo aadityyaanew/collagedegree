@@ -487,22 +487,6 @@ export default function CollegeDetailClient({ initialCollege }) {
           </div>
         </div>
 
-        {/* Mobile Sticky Action Bar */}
-        <div className="fixed bottom-[calc(3.75rem+env(safe-area-inset-bottom,0px))] left-0 right-0 z-40 lg:hidden px-3 py-2 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-2px_12px_rgba(0,0,0,0.06)] flex items-center gap-2">
-          <Button
-            asChild
-            variant="outline"
-            className="flex-1 h-9.5 text-xs font-bold border-slate-300 text-slate-700 bg-white shadow-2xs rounded-xl active:scale-95"
-          >
-            <Link href={`/compare?c1=${college.id}`}>Compare</Link>
-          </Button>
-          <Button
-            asChild
-            className="flex-1 h-9.5 text-xs font-bold bg-crimson hover:bg-crimson-dark text-white shadow-md shadow-crimson/20 rounded-xl active:scale-95"
-          >
-            <Link href="/course-finder">Free Counselling</Link>
-          </Button>
-        </div>
       </main>
       <Footer />
     </>
