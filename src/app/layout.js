@@ -6,6 +6,7 @@ import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import LeadPopupModal from "@/components/shared/LeadPopupModal";
 import MicrosoftClarity from "@/components/shared/MicrosoftClarity";
 import CourseAdvisorChatbot from "@/components/shared/CourseAdvisorChatbot";
+import VisitorTracker from "@/components/shared/VisitorTracker";
 import { getOrganizationSchema, getWebSiteSchema } from "@/lib/schema";
 import "./globals.css";
 
@@ -138,6 +139,7 @@ export default async function RootLayout({ children }) {
       <body className="min-h-screen flex flex-col font-sans bg-background text-foreground">
         <Suspense fallback={null}>
           <NavigationProgressBar />
+          <VisitorTracker />
         </Suspense>
         {children}
         <MicrosoftClarity />
