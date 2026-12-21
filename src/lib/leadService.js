@@ -1,3 +1,5 @@
+import { identifyVisitor } from "@/components/shared/VisitorTracker";
+
 /**
  * Lead Service for Counselling Requests
  * Submits data directly to the Next.js API route which stores it in MongoDB
@@ -39,6 +41,10 @@ export async function submitCounsellingData(data) {
     
     if (res.ok) {
       apiSuccess = true;
+      identifyVisitor({
+        phone: submissionRecord.phone || "",
+        email: submissionRecord.email || "",
+      });
     } else {
       console.warn("API returned error status:", res.status);
     }

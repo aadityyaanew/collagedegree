@@ -7,6 +7,7 @@ const VISITOR_KEY = "cd_visitor_id_v1";
 const SESSION_KEY = "cd_session_id_v1";
 const SESSION_TS_KEY = "cd_session_ts_v1";
 const ATTRIBUTION_KEY = "cd_first_attribution_v1";
+const LEAD_IDENTITY_KEY = "cd_lead_identity_v1";
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
 
 const CMS_BASE = (
@@ -110,6 +111,64 @@ function readAttribution(searchParams, pathname) {
   return current;
 }
 
+function readLeadIdentity() {
+  try {
+    const raw = localStorage.getItem(LEAD_IDENTITY_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed?.leadId || parsed?.phone || parsed?.email) return parsed;
+    }
+    // Fallback: pick up existing leads already stored by leadService.js
+    const legacyRaw = localStorage.getItem("cc_counselling_leads");
+    if (legacyRaw) {
+      const list = JSON.parse(legacyRaw);
+      const latest = Array.isArray(list) ? list[0] : null;
+      if (latest?.phone || latest?.email) {
+        return {
+          leadId: "",
+          phone: latest.phone || "",
+          email: latest.email || "",
+        };
+      }
+    }
+  } catch {}
+  return { leadId: "", phone: "", email: "" };
+}
+
+/**
+ * Links the current browser visitorId to an already-punched CMS lead so all
+ * subsequent website/blog/college visits appear instantly in Lead Activity History.
+ */
+export function identifyVisitor({ leadId = "", phone = "", email = "" } = {}) {
+  if (typeof window === "undefined") return;
+  if (!leadId && !phone && !email) return;
+
+  const identity = {
+    leadId: leadId ? String(leadId) : "",
+    phone: phone ? String(phone) : "",
+    email: email ? String(email).trim().toLowerCase() : "",
+  };
+
+  try {
+    localStorage.setItem(LEAD_IDENTITY_KEY, JSON.stringify(identity));
+  } catch {}
+
+  const visitorId = getOrCreateVisitorId();
+  try {
+    fetch(`${CMS_BASE}/api/webhooks/track-visit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "identify",
+        visitorId,
+        ...identity,
+      }),
+      keepalive: true,
+      mode: "cors",
+    }).catch(() => {});
+  } catch {}
+}
+
 export default function VisitorTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -134,33 +193,43 @@ export default function VisitorTracker() {
     const visitorId = getOrCreateVisitorId();
     const { sessionId, isNewSession } = getOrCreateSession();
     const attribution = readAttribution(searchParams, pathname);
+    const identity = readLeadIdentity();
 
-    const payload = {
-      visitorId,
-      sessionId,
-      eventType: isNewSession ? "session_start" : "pageview",
-      pagePath: pathname,
-      landingPage: isNewSession ? pathname : attribution.landingPage || pathname,
-      referrer: attribution.referrer || "",
-      siteHost: typeof window !== "undefined" ? window.location.hostname : "",
-      utmSource: attribution.utmSource || "",
-      utmMedium: attribution.utmMedium || "",
-      utmCampaign: attribution.utmCampaign || "",
-      utmTerm: attribution.utmTerm || "",
-      utmContent: attribution.utmContent || "",
-      clickIdType: attribution.clickIdType || "",
-      deviceType: getDeviceType(),
-    };
+    // Small delay lets Next.js update document.title for the new route
+    const timer = setTimeout(() => {
+      const payload = {
+        visitorId,
+        sessionId,
+        eventType: isNewSession ? "session_start" : "pageview",
+        pagePath: pathname,
+        pageTitle: typeof document !== "undefined" ? document.title || "" : "",
+        landingPage: isNewSession ? pathname : attribution.landingPage || pathname,
+        referrer: attribution.referrer || "",
+        siteHost: typeof window !== "undefined" ? window.location.hostname : "",
+        utmSource: attribution.utmSource || "",
+        utmMedium: attribution.utmMedium || "",
+        utmCampaign: attribution.utmCampaign || "",
+        utmTerm: attribution.utmTerm || "",
+        utmContent: attribution.utmContent || "",
+        clickIdType: attribution.clickIdType || "",
+        deviceType: getDeviceType(),
+        leadId: identity.leadId || "",
+        phone: identity.phone || "",
+        email: identity.email || "",
+      };
 
-    try {
-      fetch(`${CMS_BASE}/api/webhooks/track-visit`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true,
-        mode: "cors",
-      }).catch(() => {});
-    } catch {}
+      try {
+        fetch(`${CMS_BASE}/api/webhooks/track-visit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true,
+          mode: "cors",
+        }).catch(() => {});
+      } catch {}
+    }, 150);
+
+    return () => clearTimeout(timer);
   }, [pathname, searchParams]);
 
   return null;
