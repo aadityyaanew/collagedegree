@@ -115,7 +115,7 @@ export default function CourseCard({ course }) {
         <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-0">
           <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-500 mb-2.5">
             <div className="text-[11px] font-medium text-slate-500">
-              Avg Tuition
+              Est. Avg Tuition
             </div>
             <div className="flex items-center gap-1 font-bold text-navy text-xs">
               <IndianRupee className="h-3.5 w-3.5 text-emerald-600" />

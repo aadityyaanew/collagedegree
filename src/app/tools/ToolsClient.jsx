@@ -141,7 +141,7 @@ function EmiCalculatorTool({ courses }) {
         {courses.length > 0 && (
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-              Prefill From Course (Optional)
+              Prefill Estimated Fee From Course (Optional)
             </label>
             <select
               value={selectedSlug}
@@ -152,10 +152,16 @@ function EmiCalculatorTool({ courses }) {
               {courses.map((c) => (
                 <option key={c.slug} value={c.slug}>
                   {c.shortName} — {c.name}
-                  {c.avgFees ? ` (~${formatINR(c.avgFees)})` : ""}
                 </option>
               ))}
             </select>
+            <p className="text-[11px] text-slate-500 mt-1.5 flex items-start gap-1.5">
+              <Info className="h-3.5 w-3.5 text-crimson shrink-0 mt-0.5" />
+              <span>
+                Course fees shown are estimated averages, not exact fees.
+                Actual tuition may vary from college to college.
+              </span>
+            </p>
           </div>
         )}
 
@@ -163,7 +169,7 @@ function EmiCalculatorTool({ courses }) {
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Total Course Fee
+              Estimated Total Course Fee
             </label>
             <span className="text-sm font-extrabold text-crimson">
               {formatINR(totalFee)}
@@ -656,7 +662,7 @@ function RoiCalculatorTool({ courses }) {
         <div>
           <div className="flex justify-between mb-1">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Total Degree Fee
+              Estimated Total Degree Fee
             </label>
             <span className="text-sm font-extrabold text-crimson">
               {formatINR(totalFee)}

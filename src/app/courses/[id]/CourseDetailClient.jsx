@@ -226,12 +226,17 @@ export default function CourseDetailClient({
                   <IndianRupee className="h-4 w-4 text-emerald-600" />
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500">Avg Total Fees</p>
+                  <p className="text-xs text-slate-500">Est. Avg Fees</p>
                   <p className="text-sm font-semibold text-navy">
                     {course.avgFees
-                      ? `${(course.avgFees / 100000).toFixed(1)} Lakhs`
+                      ? `${(course.avgFees / 100000).toFixed(1)} Lakhs*`
                       : "On Enquiry"}
                   </p>
+                  {course.avgFees ? (
+                    <p className="text-[10px] text-slate-400 leading-tight">
+                      *Varies by college
+                    </p>
+                  ) : null}
                 </div>
               </div>
 
