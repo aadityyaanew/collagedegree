@@ -78,8 +78,11 @@ export default function CareerStudioSection() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson mb-2.5">
               Career Studio
             </p>
-            <h2 className="heading-2 mb-3">
-              Assess. Improve. Discover Your Next Degree.
+            <h2 className="heading-2 mb-3 text-balance">
+              Assess. Improve.{" "}
+              <span className="text-crimson block">
+                Discover Your Next Degree.
+              </span>
             </h2>
             <p className="text-body mb-6">
               Go beyond comparing colleges. Our free student workspace helps you
