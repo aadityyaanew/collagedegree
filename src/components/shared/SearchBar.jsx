@@ -98,21 +98,21 @@ export default function SearchBar({ className = "", variant = "hero" }) {
             : "border border-slate-200 rounded-xl shadow-sm"
           }`}
       >
-        <div className="relative flex items-center bg-white rounded-[15px] px-2 py-1.5 sm:px-3 sm:py-2">
+        <div className="relative flex flex-col sm:flex-row sm:items-center bg-white rounded-[15px] p-1.5 sm:px-3 sm:py-2 gap-1.5 sm:gap-0">
           {/* Integrated Segmented Switch */}
-          <div className="flex items-center gap-0.5 bg-slate-100 p-1 rounded-xl shrink-0 mr-2 sm:mr-3 border border-slate-200/60">
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-0.5 bg-slate-100 p-1 rounded-xl shrink-0 sm:mr-3 border border-slate-200/60">
             <button
               type="button"
               onClick={() => {
                 setActiveTab("colleges");
                 inputRef.current?.focus();
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${activeTab === "colleges"
+              className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${activeTab === "colleges"
                   ? "bg-white text-navy shadow-sm"
                   : "text-slate-500 hover:text-navy"
                 }`}
             >
-              <Building2 className="h-3.5 w-3.5 text-crimson" />
+              <Building2 className={`h-3.5 w-3.5 ${activeTab === "colleges" ? "text-crimson" : "text-slate-400"}`} />
               <span>Colleges</span>
             </button>
             <button
@@ -121,18 +121,18 @@ export default function SearchBar({ className = "", variant = "hero" }) {
                 setActiveTab("courses");
                 inputRef.current?.focus();
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${activeTab === "courses"
+              className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all ${activeTab === "courses"
                   ? "bg-white text-navy shadow-sm"
                   : "text-slate-500 hover:text-navy"
                 }`}
             >
-              <BookOpen className="h-3.5 w-3.5 text-blue-600" />
+              <BookOpen className={`h-3.5 w-3.5 ${activeTab === "courses" ? "text-crimson" : "text-slate-400"}`} />
               <span>Courses</span>
             </button>
           </div>
 
           {/* Search Icon & Input */}
-          <div className="relative flex-1 flex items-center min-w-0">
+          <div className="relative flex-1 flex items-center min-w-0 border-t sm:border-t-0 border-slate-100 pt-1 sm:pt-0">
             <Search className="h-4 w-4 text-slate-400 shrink-0 ml-1 mr-2" />
             <input
               ref={inputRef}

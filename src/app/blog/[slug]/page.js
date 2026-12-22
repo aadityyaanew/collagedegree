@@ -23,7 +23,9 @@ export async function generateMetadata({ params }) {
       };
     }
 
-    const title = blog.seoTitle || `${blog.title} | Compare Degree`;
+    const title = (blog.seoTitle || blog.title || "")
+      .replace(/\s*[|—–-]\s*Compare\s*Degree\s*$/i, "")
+      .trim();
     const description =
       blog.seoDescription ||
       blog.excerpt ||

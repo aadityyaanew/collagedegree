@@ -1,21 +1,51 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import dbConnect from "@/lib/mongodb";
 import Course from "@/models/Course";
 import College from "@/models/College";
 import CourseDetailClient from "./CourseDetailClient";
 import { getCourseSchema, getBreadcrumbSchema } from "@/lib/schema";
+import { getSeoOverride, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://comparedegree.com";
 
+const SLUG_ALIASES = {
+  "online-mba": "mba",
+  "online-bba": "bba",
+  "online-bca": "bachelor-of-computer-applications",
+  bca: "bachelor-of-computer-applications",
+  "online-mca": "master-of-computer-applications",
+  mca: "master-of-computer-applications",
+  "online-bcom": "bachelor-of-commerce",
+  bcom: "bachelor-of-commerce",
+  "online-mcom": "master-of-commerce",
+  mcom: "master-of-commerce",
+  "online-ba": "bachelor-of-arts",
+  ba: "bachelor-of-arts",
+  "online-ma": "master-of-arts",
+  ma: "master-of-arts",
+  "online-emba": "executive-mba",
+  emba: "executive-mba",
+  "online-msc-data-science": "msc-data-science",
+  "online-msc-mathematics": "msc-mathematics",
+  "online-ma-jmc": "master-of-arts-in-journalism-mass-communication",
+  "ma-jmc": "master-of-arts-in-journalism-mass-communication",
+};
+
 async function getCourseData(slug) {
   if (!slug) return null;
+  const normalized = String(slug).toLowerCase().trim();
+  const resolvedSlug = SLUG_ALIASES[normalized] || normalized;
   try {
     await dbConnect();
     const course = await Course.findOne({
-      $or: [{ slug: slug }, { slug: slug.toLowerCase() }],
+      $or: [
+        { slug: slug },
+        { slug: normalized },
+        { slug: resolvedSlug },
+      ],
     }).lean();
 
     if (!course) return null;
@@ -60,60 +90,36 @@ export async function generateMetadata({ params }) {
   }
 
   const { course } = data;
+  const canonicalUrl = `/courses/${course.slug || id}`;
+  const override = await getSeoOverride(canonicalUrl);
   const modeOfEducation = course.modeOfEducation || "Online";
-  const title = `${course.name} (${course.shortName || course.name}) — Duration, Fees, Eligibility & Top Colleges`;
+  const defaultTitle = `${course.name} (${course.shortName || course.name}) — Duration, Fees, Eligibility & Universities`;
   const specs = course.specializations?.length
     ? `Specializations: ${course.specializations.slice(0, 3).join(", ")}. `
     : "";
   const fees = course.avgFees
     ? `Avg fees ${(course.avgFees / 100000).toFixed(1)} Lakhs. `
     : "";
-  const description = `${course.name} (${course.level} Degree, Mode of Education: ${modeOfEducation}): ${specs}${fees}Explore syllabus, top career pathways, and leading colleges offering ${course.shortName} in India.`;
-  const canonicalUrl = `/courses/${course.slug || id}`;
-  const ogImage = course.image?.startsWith("http")
-    ? course.image
-    : `${SITE_URL}${course.image || "/courses/course-cse.jpg"}`;
+  const defaultDescription = `${course.name} (${course.level} Degree, Mode: ${modeOfEducation}): ${specs}${fees}Explore eligibility, syllabus, career pathways, and universities offering ${course.shortName || course.name} in India.`;
 
-  return {
-    title,
-    description,
-    keywords: [
+  return buildPageMetadata({
+    path: canonicalUrl,
+    defaultTitle,
+    defaultDescription,
+    defaultKeywords: [
       course.name,
       course.shortName,
       `${course.name} eligibility`,
       `${course.name} fees in India`,
-      `${course.name} top colleges`,
+      `${course.name} universities`,
       `${course.name} syllabus`,
       `${course.level} courses in India`,
       ...(course.careers || []),
       ...(course.specializations || []),
     ],
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `${SITE_URL}${canonicalUrl}`,
-      siteName: "Compare Degree",
-      locale: "en_IN",
-      type: "website",
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${course.name} Degree Details`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+    defaultImage: course.image || "/courses/course-cse.jpg",
+    override,
+  });
 }
 
 export default async function CourseDetailPage({ params }) {
@@ -122,6 +128,10 @@ export default async function CourseDetailPage({ params }) {
 
   if (!data || !data.course) {
     notFound();
+  }
+
+  if (data.course.slug && String(id).toLowerCase() !== data.course.slug.toLowerCase()) {
+    permanentRedirect(`/courses/${data.course.slug}`);
   }
 
   const { course, colleges } = data;

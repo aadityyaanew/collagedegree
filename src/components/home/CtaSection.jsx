@@ -52,7 +52,7 @@ export default function CtaSection() {
             >
               <Link href="/colleges">
                 <Building2 className="mr-2 h-4 w-4" />
-                Browse 500+ Colleges
+                Browse Top Colleges
               </Link>
             </Button>
           </div>

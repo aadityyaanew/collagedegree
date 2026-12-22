@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Script from "next/script";
 import { Outfit } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
 import NavigationProgressBar from "@/components/layout/NavigationProgressBar";
@@ -114,11 +115,19 @@ export const metadata = {
   formatDetection: {
     telephone: true,
   },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export default async function RootLayout({ children }) {
   const orgSchema = getOrganizationSchema();
   const webSiteSchema = getWebSiteSchema();
+  const gaId = process.env.NEXT_PUBLIC_GA_ID || "";
 
   return (
     <html
@@ -135,6 +144,17 @@ export default async function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema) }}
         />
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}', { anonymize_ip: true });`}
+            </Script>
+          </>
+        )}
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-background text-foreground">
         <Suspense fallback={null}>

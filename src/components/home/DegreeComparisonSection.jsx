@@ -75,7 +75,7 @@ export default function DegreeComparisonSection() {
   );
 
   return (
-    <SectionWrapper className="section-padding bg-slate-50/50 relative">
+    <SectionWrapper className="section-padding bg-[#FAF7F7] border-y border-rose-100/80 relative">
       <div className="container-main">
         <div className="text-center mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-semibold mb-3 border border-crimson/10">

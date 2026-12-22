@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,8 +21,10 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isHeroDark = pathname === "/" && !scrolled;
 
   useEffect(() => {
     let ticking = false;
@@ -41,17 +44,20 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 transform-gpu ${scrolled
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 transform-gpu ${
+        isHeroDark
+          ? "bg-[#1A0406]/95 backdrop-blur-md border-b border-white/10"
+          : scrolled
           ? "bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-xs"
           : "bg-white border-b border-transparent"
-        }`}
+      }`}
     >
       <div className="container-main">
         <nav className="flex items-center justify-between h-14 sm:h-16 lg:h-[68px]">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 active:scale-95 transition-transform">
             <Image
-              src="/logo.png"
+              src={isHeroDark ? "/logo-white.png" : "/logo.png"}
               alt="Compare Degree"
               width={160}
               height={42}
@@ -68,7 +74,11 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => openLeadModal()}
-                className="px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-semibold text-slate-900 hover:text-crimson transition-colors rounded-md hover:bg-slate-50 whitespace-nowrap"
+                className={`px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-semibold transition-colors rounded-md whitespace-nowrap ${
+                  isHeroDark
+                    ? "text-white/90 hover:text-white hover:bg-white/10"
+                    : "text-slate-900 hover:text-crimson hover:bg-slate-50"
+                }`}
               >
                 {link.label}
               </Link>
@@ -100,7 +110,11 @@ export default function Navbar() {
 
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
-                className="p-2 -mr-1.5 text-slate-700 hover:text-crimson active:scale-90 transition-all rounded-lg"
+                className={`p-2 -mr-1.5 active:scale-90 transition-all rounded-lg ${
+                  isHeroDark
+                    ? "text-white hover:text-rose-200"
+                    : "text-slate-700 hover:text-crimson"
+                }`}
                 aria-label="Open menu"
               >
                 <Menu className="h-5 w-5" />

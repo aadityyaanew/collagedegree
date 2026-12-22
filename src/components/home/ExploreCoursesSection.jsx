@@ -30,7 +30,7 @@ export default function ExploreCoursesSection({ courseList = [] }) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3 border border-blue-200/60">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-crimson text-xs font-semibold mb-3 border border-rose-200/70">
               <BookOpen className="h-3.5 w-3.5" />
               <span>Program Catalog</span>
             </div>

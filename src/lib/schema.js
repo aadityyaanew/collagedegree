@@ -85,7 +85,7 @@ export function getCollegeSchema(college) {
     image: college.campus || `${SITE_URL}/campus-placeholder.jpg`,
     description:
       college.about ||
-      `${college.name} (${college.shortName}) located in ${cityName}, ${stateName}. NIRF Rank #${college.nirfRanking || 'N/A'}, NAAC Grade ${college.naacGrade || 'A'}.`,
+      `${college.name} (${college.shortName}) located in ${cityName}, ${stateName}.${college.nirfRanking ? ` NIRF Rank #${college.nirfRanking}.` : ''}${college.naacGrade ? ` NAAC Grade ${college.naacGrade}.` : ''}`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: cityName,
@@ -222,6 +222,40 @@ export function getBlogPostingSchema(blog) {
     },
     articleSection: blog.category || 'Higher Education',
     keywords: Array.isArray(blog.tags) ? blog.tags.join(', ') : undefined,
+  };
+}
+
+/**
+ * Comparison WebPage Schema for canonical /compare/[course]/[pair] pages
+ */
+export function getComparisonSchema({ title, description, url, collegeA, collegeB }) {
+  const fullUrl = url.startsWith('http') ? url : `${SITE_URL}${url}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${fullUrl}#comparison`,
+    name: title,
+    description,
+    url: fullUrl,
+    about: [
+      collegeA
+        ? {
+            '@type': 'CollegeOrUniversity',
+            name: collegeA.name,
+            url: `${SITE_URL}/colleges/${collegeA.id}`,
+          }
+        : null,
+      collegeB
+        ? {
+            '@type': 'CollegeOrUniversity',
+            name: collegeB.name,
+            url: `${SITE_URL}/colleges/${collegeB.id}`,
+          }
+        : null,
+    ].filter(Boolean),
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
   };
 }
 

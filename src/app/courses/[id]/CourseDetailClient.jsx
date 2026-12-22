@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   IndianRupee,
   BookOpen,
@@ -22,6 +21,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CollegeCard from "@/components/shared/CollegeCard";
 import CourseCounsellingForm from "@/components/shared/CourseCounsellingForm";
+import CourseHeroArtifact from "@/components/shared/CourseHeroArtifact";
 
 export default function CourseDetailClient({
   initialCourse,
@@ -163,26 +163,10 @@ export default function CourseDetailClient({
           </div>
         </div>
 
-        {/* Framed Course Hero Image */}
+        {/* Dynamic Course Hero Artifact */}
         <div className="bg-slate-50 border-b border-slate-200">
           <div className="container-main py-6 sm:py-8">
-            <div className="relative max-w-2xl sm:max-w-3xl mx-auto">
-              {/* Decorative Offset Corner Accents */}
-              <div className="hidden sm:block absolute -top-2.5 -right-2.5 w-32 h-24 rounded-3xl bg-navy pointer-events-none" />
-              <div className="hidden sm:block absolute -bottom-2.5 -left-2.5 w-36 h-24 rounded-3xl bg-crimson pointer-events-none" />
-
-              <div className="relative z-10 overflow-hidden rounded-3xl shadow-md bg-white">
-                <Image
-                  src={course.image || "/courses/course-cse.jpg"}
-                  alt={`${course.name} Course Overview`}
-                  width={1200}
-                  height={675}
-                  priority
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  className="w-full h-auto block"
-                />
-              </div>
-            </div>
+            <CourseHeroArtifact course={course} />
           </div>
         </div>
 
@@ -360,29 +344,111 @@ export default function CourseDetailClient({
 
           {/* Online Degree Details (Admin-managed) */}
           <section id="online-details" className="scroll-mt-32">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-6">
-              <div className="flex items-center gap-2">
-                <GraduationCap className="h-5 w-5 text-crimson" />
-                <h2 className="text-lg sm:text-xl font-bold text-navy">
-                  Online Degree Details
-                </h2>
+            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-6 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-9 w-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-crimson shrink-0">
+                    <GraduationCap className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg sm:text-xl font-bold text-navy leading-tight">
+                      Online Degree Details
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      Key academic structure, eligibility &amp; flexibility overview
+                    </p>
+                  </div>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-[#FAF7F7] border border-rose-200/70 text-[11px] font-bold text-crimson">
+                  {course.level === "UG" ? "Undergraduate (UG)" : "Postgraduate (PG)"}
+                </span>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                {[
-                  {
-                    label: "Mode of Education",
-                    value: modeOfEducation,
-                    icon: Laptop,
-                  },
-                  {
-                    label: "Eligibility Criteria",
-                    value:
-                      course.eligibility ||
+              {/* Compact Quick-Fact Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl bg-gradient-to-br from-[#2B070B] via-[#4A0D16] to-[#0F172A] p-4 text-white">
+                <div className="flex items-center gap-3 px-2 py-1">
+                  <div className="h-9 w-9 rounded-xl bg-white/12 border border-white/20 flex items-center justify-center text-rose-200 shrink-0">
+                    <Laptop className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-rose-200/80">
+                      Mode of Education
+                    </p>
+                    <p className="text-sm font-bold text-white truncate">
+                      {modeOfEducation}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 px-2 py-1 sm:border-x sm:border-white/15">
+                  <div className="h-9 w-9 rounded-xl bg-white/12 border border-white/20 flex items-center justify-center text-rose-200 shrink-0">
+                    <Layers className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-rose-200/80">
+                      Program Structure
+                    </p>
+                    <p className="text-sm font-bold text-white truncate">
+                      {course.semesters || course.duration || "Semester-based"}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 px-2 py-1">
+                  <div className="h-9 w-9 rounded-xl bg-white/12 border border-white/20 flex items-center justify-center text-emerald-300 shrink-0">
+                    <Clock className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-rose-200/80">
+                      Duration
+                    </p>
+                    <p className="text-sm font-bold text-white truncate">
+                      {course.duration || "Flexible"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Eligibility Feature Banner (Full Width) */}
+              <div className="rounded-2xl bg-[#FAF7F7] border border-rose-200/80 border-l-4 border-l-crimson p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start gap-4">
+                <div className="h-10 w-10 rounded-xl bg-crimson text-white flex items-center justify-center shrink-0">
+                  <ClipboardCheck className="h-5 w-5" />
+                </div>
+                <div className="min-w-0 flex-1 space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-crimson">
+                      Eligibility Criteria
+                    </p>
+                    {course.level === "UG" && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="px-2 py-0.5 rounded-full bg-white border border-rose-200 text-[10px] font-semibold text-navy">
+                          10+2 (Class 12)
+                        </span>
+                        <span className="text-[10px] font-bold text-slate-400">OR</span>
+                        <span className="px-2 py-0.5 rounded-full bg-white border border-rose-200 text-[10px] font-semibold text-navy">
+                          3-Year Diploma (State Tech. University)
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <p className="text-xs sm:text-sm font-medium text-navy leading-relaxed">
+                    {course.eligibility ||
                       (course.level === "PG"
-                        ? "Graduation degree from a recognized university"
-                        : "10+2 (Higher Secondary) from a recognized board"),
-                    icon: ClipboardCheck,
+                        ? "Graduation degree from a recognized university."
+                        : "10+2 (Class 12) pass from a recognized board, OR a 3-year Diploma passed from a State Technical University / Board of Technical Education.")}
+                  </p>
+                </div>
+              </div>
+
+              {/* Balanced 2-Column Academic Cards */}
+              {(() => {
+                const detailCards = [
+                  {
+                    label: "Approvals & Accreditation",
+                    value:
+                      course.accreditation ||
+                      "UGC-DEB entitled partner universities (check individual university page)",
+                    icon: ShieldCheck,
                   },
                   {
                     label: "Learning Format",
@@ -390,18 +456,6 @@ export default function CourseDetailClient({
                       course.learningFormat ||
                       "Live weekend sessions + recorded LMS lectures",
                     icon: BookOpen,
-                  },
-                  {
-                    label: "Approvals & Accreditation",
-                    value:
-                      course.accreditation ||
-                      "UGC-DEB entitled partner universities (check university page)",
-                    icon: ShieldCheck,
-                  },
-                  {
-                    label: "Program Structure",
-                    value: course.semesters || course.duration || "Semester-based",
-                    icon: Layers,
                   },
                   {
                     label: "Examination Mode",
@@ -420,52 +474,77 @@ export default function CourseDetailClient({
                   ...(course.avgSalary
                     ? [
                         {
-                          label: "Typical Salary Range",
+                          label: "Career Outlook",
                           value: course.avgSalary,
                           icon: Briefcase,
                         },
                       ]
                     : []),
-                ].map((row) => {
-                  const Icon = row.icon;
-                  return (
-                    <div
-                      key={row.label}
-                      className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3"
-                    >
-                      <div className="h-8 w-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-crimson shrink-0">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          {row.label}
-                        </p>
-                        <p className="text-xs sm:text-sm font-semibold text-navy mt-0.5 leading-snug">
-                          {row.value}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+                ];
+                const isOdd = detailCards.length % 2 === 1;
+                return (
+                  <div className="grid sm:grid-cols-2 gap-3.5 items-stretch">
+                    {detailCards.map((row, idx) => {
+                      const Icon = row.icon;
+                      const spanFull = isOdd && idx === detailCards.length - 1;
+                      return (
+                        <div
+                          key={row.label}
+                          className={`p-4 rounded-2xl bg-slate-50/60 border border-slate-200/80 hover:bg-white hover:border-crimson/30 transition-all flex items-start gap-3.5 h-full ${
+                            spanFull ? "sm:col-span-2" : ""
+                          }`}
+                        >
+                          <div className="h-9 w-9 rounded-xl bg-white border border-rose-100 text-crimson flex items-center justify-center shrink-0">
+                            <Icon className="h-4 w-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                              {row.label}
+                            </p>
+                            <p className="text-xs sm:text-sm font-medium text-navy mt-1 leading-relaxed">
+                              {row.value}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
 
               {course.admissionProcess && course.admissionProcess.length > 0 && (
-                <div className="pt-5 border-t border-slate-100">
-                  <h3 className="text-sm font-bold text-navy mb-3">
-                    Admission Process
-                  </h3>
-                  <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="pt-6 border-t border-slate-100">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div>
+                      <h3 className="text-base font-bold text-navy">
+                        Admission Process
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Step-by-step online enrolment journey from eligibility check to LMS access.
+                      </p>
+                    </div>
+                    <span className="shrink-0 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200/70 text-[11px] font-bold text-crimson">
+                      {course.admissionProcess.length} Steps
+                    </span>
+                  </div>
+
+                  <ol className="relative space-y-3 before:content-[''] before:absolute before:left-[19px] before:top-4 before:bottom-4 before:w-px before:bg-gradient-to-b before:from-crimson/50 before:via-rose-200 before:to-slate-200">
                     {course.admissionProcess.map((step, idx) => (
                       <li
                         key={step}
-                        className="p-3.5 rounded-xl border border-slate-200/80 bg-white flex items-start gap-2.5"
+                        className="relative flex items-start gap-4 group"
                       >
-                        <span className="h-6 w-6 rounded-full bg-crimson text-white text-xs font-bold flex items-center justify-center shrink-0">
-                          {idx + 1}
+                        <span className="relative z-10 h-10 w-10 rounded-2xl bg-gradient-to-br from-crimson to-[#6D1414] text-white text-xs font-extrabold flex items-center justify-center shrink-0 shadow-sm shadow-crimson/20 ring-4 ring-white transition-transform duration-200 group-hover:scale-105">
+                          {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-xs sm:text-sm font-medium text-navy leading-snug">
-                          {step}
-                        </span>
+                        <div className="flex-1 rounded-2xl border border-slate-200/80 bg-[#FAF8F8] group-hover:bg-white group-hover:border-crimson/30 group-hover:shadow-sm transition-all px-4 py-3">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-crimson mb-0.5">
+                            Step {idx + 1}
+                          </p>
+                          <p className="text-xs sm:text-sm font-semibold text-navy leading-relaxed">
+                            {step}
+                          </p>
+                        </div>
                       </li>
                     ))}
                   </ol>

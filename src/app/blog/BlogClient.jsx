@@ -390,30 +390,42 @@ export default function BlogClient({ initialBlogs = [] }) {
           )}
 
           {/* Interactive Counselling / Comparison CTA Banner */}
-          <div className="bg-gradient-to-br from-navy via-[#111c42] to-navy rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-xl">
-            <div className="absolute right-0 top-0 w-96 h-96 bg-crimson/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="relative z-10 max-w-2xl space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-rose-200">
-                <UserCheck className="h-3.5 w-3.5" />
-                <span>100% Free Higher Education Counselling</span>
+          <div className="bg-gradient-to-br from-[#2B070B] via-[#4A0D16] to-[#0F172A] border border-white/15 rounded-3xl p-6 sm:p-12 text-white relative overflow-hidden shadow-[0_24px_60px_-20px_rgba(15,23,42,0.45)]">
+            {/* Ambient Mesh Orbs */}
+            <div aria-hidden="true" className="absolute -top-20 -right-16 w-80 h-80 bg-rose-500/30 rounded-full blur-3xl pointer-events-none" />
+            <div aria-hidden="true" className="absolute -bottom-24 -left-16 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
+            {/* Subtle Perspective Grid */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-[0.12] pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px)",
+                backgroundSize: "32px 32px",
+              }}
+            />
+            <div className="relative z-10 max-w-2xl space-y-4 text-center sm:text-left">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 border border-white/20 backdrop-blur-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-rose-100 whitespace-nowrap">
+                <UserCheck className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+                <span>100% Free Education Counselling</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-balance">
                 Confused Between Two or More Colleges?
               </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-rose-100/85 leading-relaxed">
                 Compare fees, placements, NIRF rankings, and cutoffs side by side, or talk to an experienced education advisor today.
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 pt-2">
                 <Button
                   asChild
-                  className="bg-crimson hover:bg-crimson-dark text-white font-bold px-6 py-2.5 text-xs sm:text-sm rounded-xl shadow-lg shadow-crimson/30"
+                  className="w-full sm:w-auto justify-center bg-white hover:bg-rose-50 text-[#4A0D16] font-extrabold px-6 h-11 text-xs sm:text-sm rounded-xl shadow-lg shadow-black/20"
                 >
                   <Link href="/compare">Compare Colleges Now</Link>
                 </Button>
                 <Button
                   asChild
                   variant="outline"
-                  className="bg-white/10 hover:bg-white/20 border-white/20 text-white font-bold px-6 py-2.5 text-xs sm:text-sm rounded-xl"
+                  className="w-full sm:w-auto justify-center bg-white/10 hover:bg-white/20 border-white/25 text-white font-bold px-6 h-11 text-xs sm:text-sm rounded-xl backdrop-blur-md"
                 >
                   <Link href="/course-finder">Use Course Advisor</Link>
                 </Button>

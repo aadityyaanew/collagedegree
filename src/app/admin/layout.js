@@ -32,6 +32,7 @@ const navigation = [
   { name: "Mentors", href: "/admin/mentors", icon: UserCheck },
   { name: "Career Studio", href: "/admin/career-studio", icon: Sparkles },
   { name: "Partners", href: "/admin/partners", icon: Handshake },
+  { name: "SEO Manager", href: "/admin/seo", icon: Search },
 ];
 
 export default function AdminLayout({ children }) {

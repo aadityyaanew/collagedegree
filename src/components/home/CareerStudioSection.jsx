@@ -70,7 +70,7 @@ function UspCard({ item }) {
 
 export default function CareerStudioSection() {
   return (
-    <SectionWrapper className="py-14 sm:py-20 bg-white border-y border-slate-200/80">
+    <SectionWrapper className="py-14 sm:py-20 bg-white border-b border-slate-200/80">
       <div className="container-main">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Copy Column */}

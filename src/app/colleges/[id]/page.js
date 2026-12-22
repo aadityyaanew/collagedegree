@@ -4,6 +4,7 @@ import dbConnect from "@/lib/mongodb";
 import College from "@/models/College";
 import CollegeDetailClient from "./CollegeDetailClient";
 import { getCollegeSchema, getBreadcrumbSchema } from "@/lib/schema";
+import { getSeoOverride, buildPageMetadata } from "@/lib/seo";
 import { formatPackage } from "@/lib/formatters";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +34,7 @@ const normalizeCollege = (c) => {
     type: c.type || "Private",
     established: c.established,
     nirfRanking: c.nirfRanking,
-    naacGrade: c.naacGrade || "A",
+    naacGrade: c.naacGrade || "",
     logo: c.logo || c.image || "",
     campus: c.campus || "/campus-placeholder.jpg",
     fees:
@@ -94,52 +95,31 @@ export async function generateMetadata({ params }) {
   }
 
   const cityName = college.location?.city || "India";
-  const title = `${college.name} (${college.shortName}) — Fees, Cutoffs, Placements & Ranking 2025`;
-  const description = `${college.name} in ${cityName}: Check NIRF Rank #${college.nirfRanking || "Top Tier"}, NAAC Grade ${college.naacGrade || "A"}, avg package ${formatPackage(college.avgPackage)}, total fees, courses offered & admission cutoffs.`;
+  const nirfPart = college.nirfRanking ? `NIRF Rank #${college.nirfRanking}, ` : "";
+  const naacPart = college.naacGrade ? `NAAC Grade ${college.naacGrade}, ` : "";
+  const pkgPart = college.avgPackage ? `avg package ${formatPackage(college.avgPackage)}, ` : "";
+  const defaultTitle = `${college.name} (${college.shortName}) — Fees, Courses, Approvals & Placements`;
+  const defaultDescription = `${college.name} in ${cityName}: Check ${nirfPart}${naacPart}${pkgPart}total fees, online courses offered, eligibility, and admission details.`;
   const canonicalUrl = `/colleges/${college.id || id}`;
-  const ogImage = college.campus?.startsWith("http")
-    ? college.campus
-    : `${SITE_URL}${college.campus || "/campus-placeholder.jpg"}`;
+  const override = await getSeoOverride(canonicalUrl);
 
-  return {
-    title,
-    description,
-    keywords: [
+  return buildPageMetadata({
+    path: canonicalUrl,
+    defaultTitle,
+    defaultDescription,
+    defaultKeywords: [
       college.name,
       college.shortName,
       `${college.shortName} fees`,
+      `${college.shortName} courses`,
+      `${college.shortName} admission`,
       `${college.shortName} placements`,
-      `${college.shortName} NIRF ranking`,
-      `${college.shortName} cutoffs`,
-      `colleges in ${cityName}`,
+      `universities in ${cityName}`,
       `${college.type} universities in India`,
     ],
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `${SITE_URL}${canonicalUrl}`,
-      siteName: "Compare Degree",
-      locale: "en_IN",
-      type: "website",
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${college.name} Campus`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+    defaultImage: college.campus || "/campus-placeholder.jpg",
+    override,
+  });
 }
 
 export default async function CollegeDetailPage({ params }) {

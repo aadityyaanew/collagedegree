@@ -307,14 +307,17 @@ export default function CourseAdvisorChatbot() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-2.5 h-13 px-5 rounded-full bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-xl shadow-crimson/25 transition-all active:scale-95 cursor-pointer"
+          aria-label={open ? "Close Advisor" : "Course Advisor"}
+          className="inline-flex items-center justify-center gap-2.5 h-12 w-12 sm:h-13 sm:w-auto sm:px-5 rounded-full bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-xl shadow-crimson/25 transition-all active:scale-95 cursor-pointer"
         >
           {open ? (
             <X className="h-5 w-5" />
           ) : (
             <Bot className="h-5 w-5" />
           )}
-          <span>{open ? "Close Advisor" : "Course Advisor"}</span>
+          <span className="hidden sm:inline">
+            {open ? "Close Advisor" : "Course Advisor"}
+          </span>
         </button>
       </div>
     </div>

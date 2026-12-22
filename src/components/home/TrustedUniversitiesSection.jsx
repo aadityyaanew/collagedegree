@@ -29,12 +29,17 @@ export default function TrustedUniversitiesSection() {
     : univList.slice(0, 12);
 
   return (
-    <SectionWrapper className="section-padding bg-white relative overflow-hidden">
+    <SectionWrapper id="trusted-universities" className="section-padding bg-white relative overflow-hidden">
       <div className="container-main">
         {/* Section Header - matches reference UX with current brand theme */}
-        <div className="flex flex-col items-center text-center max-w-5xl mx-auto mb-8 sm:mb-11">
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[38px] xl:text-[42px] font-bold tracking-tight text-navy leading-tight mb-2 sm:mb-3 font-heading">Your future, backed by <span className="gradient-text-crimson">certified excellence</span></h2>
-          <p className="text-base sm:text-lg text-slate-500 font-medium max-w-2xl">
+        <div className="flex flex-col items-center text-center max-w-5xl mx-auto px-4 sm:px-0 mb-8 sm:mb-11">
+          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[38px] xl:text-[42px] font-bold tracking-tight text-navy leading-tight mb-2 sm:mb-3 font-heading text-balance">
+            Your future, backed by{" "}
+            <span className="gradient-text-crimson whitespace-nowrap">
+              certified excellence
+            </span>
+          </h2>
+          <p className="text-sm sm:text-base md:text-lg text-slate-500 font-medium max-w-2xl leading-relaxed">
             The safer way to choose UGC-DEB recognized higher education.
           </p>
         </div>

@@ -19,9 +19,30 @@ import dbConnect from "@/lib/mongodb";
 import Course from "@/models/Course";
 import ExecutiveProgram from "@/models/ExecutiveProgram";
 import Mentor from "@/models/Mentor";
+import { getSeoOverride, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+export async function generateMetadata() {
+  const override = await getSeoOverride("/");
+  return buildPageMetadata({
+    path: "/",
+    defaultTitle: "Compare Online Universities in India – Fees, Courses & Admissions",
+    defaultDescription:
+      "Compare online universities and degree programmes in India. Explore MBA, BBA, BCA, MCA and more. Check fees, eligibility, approvals and university details before applying.",
+    defaultKeywords: [
+      "compare online universities in India",
+      "online degree comparison India",
+      "online MBA India fees",
+      "UGC-DEB approved online universities",
+      "compare online BBA BCA MCA",
+      "distance vs online degree",
+    ],
+    defaultImage: "/heroimg.jpeg",
+    override,
+  });
+}
 
 export default async function HomePage() {
   let courses = [];

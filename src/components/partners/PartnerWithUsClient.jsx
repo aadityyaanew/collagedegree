@@ -270,9 +270,11 @@ export default function PartnerWithUsClient({ initialFaqs = [] }) {
                 <span>Compare Degree Partnership Ecosystem</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-navy tracking-tight leading-[1.08] mb-4">
+              <h1 className="text-[28px] sm:text-5xl font-extrabold text-navy tracking-tight leading-[1.12] mb-4 text-balance">
                 Build Your Education Business with{" "}
-                <span className="text-crimson">Compare Degree.</span>
+                <span className="text-crimson whitespace-nowrap">
+                  Compare Degree.
+                </span>
               </h1>
 
               <p className="text-base sm:text-lg font-semibold text-navy/80 mb-3">

@@ -2,54 +2,30 @@ import dbConnect from "@/lib/mongodb";
 import College from "@/models/College";
 import CollegesClient from "./CollegesClient";
 import { getItemListSchema, getBreadcrumbSchema } from "@/lib/schema";
+import { getSeoOverride, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://comparedegree.com";
-
-export const metadata = {
-  title: "Top Colleges & Universities in India 2025 — Compare NIRF Rankings, Fees & Placements",
-  description:
-    "Explore and compare accredited colleges & universities across India. Review verified NIRF rankings, NAAC grades, placement statistics, course fees, and admission cutoffs.",
-  keywords: [
-    "top colleges in India",
-    "best engineering colleges",
-    "best management colleges",
-    "NIRF ranking 2025",
-    "NAAC accredited colleges",
-    "college fees comparison",
-    "highest placement colleges",
-    "IITs NITs BITS India",
-  ],
-  alternates: {
-    canonical: "/colleges",
-  },
-  openGraph: {
-    title: "Top Colleges & Universities in India 2025 — Compare Rankings & Fees",
-    description:
-      "Explore and compare verified colleges & universities across India. Compare NIRF rankings, NAAC grades, placement packages, and total course fees.",
-    url: `${SITE_URL}/colleges`,
-    siteName: "Compare Degree",
-    locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: "/heroimg.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Top Colleges and Universities in India",
-      },
+export async function generateMetadata() {
+  const override = await getSeoOverride("/colleges");
+  return buildPageMetadata({
+    path: "/colleges",
+    defaultTitle: "Top Online Universities & Colleges in India — Fees, Rankings & Approvals",
+    defaultDescription:
+      "Explore and compare accredited online universities and colleges across India. Check fees, available programmes, approvals, rankings, and placement details where verified.",
+    defaultKeywords: [
+      "online universities in India",
+      "top colleges in India",
+      "UGC-DEB approved universities",
+      "NAAC accredited universities",
+      "university fees comparison",
+      "online MBA universities",
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Top Colleges & Universities in India 2025",
-    description:
-      "Compare top Indian colleges, NIRF rankings, fees, and placement packages.",
-    images: ["/heroimg.jpeg"],
-  },
-};
+    defaultImage: "/heroimg.jpeg",
+    override,
+  });
+}
 
 export default async function CollegesPage() {
   let initialColleges = [];

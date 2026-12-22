@@ -6,9 +6,12 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = {
-  title: "Free Online Degree Counselling & Fee Comparison — Compare Degree",
+  title: "Free Online Degree Counselling & Fee Comparison",
   description:
-    "Compare UGC-DEB approved online MBA, BBA, MCA, BCA, B.Com & M.Com universities in India. Get free 1-on-1 counselling and up to ₹50,000 scholarship support.",
+    "Compare UGC-DEB approved online MBA, BBA, MCA, BCA, B.Com & M.Com universities in India. Get free 1-on-1 counselling and scholarship support.",
+  alternates: {
+    canonical: "/get-started",
+  },
   robots: {
     index: true,
     follow: true,

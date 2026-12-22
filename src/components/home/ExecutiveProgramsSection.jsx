@@ -201,8 +201,9 @@ export default function ExecutiveProgramsSection({ initialPrograms = [] }) {
             <Briefcase className="h-3.5 w-3.5" />
             <span>For Working Professionals</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy leading-[1.1] mb-4">
-            Premier Executive &amp; Global Degrees
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy leading-[1.12] mb-4 text-balance">
+            Premier Executive &amp;{" "}
+            <span className="whitespace-nowrap">Global Degrees</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
             Accelerate your career without taking a break. Explore executive

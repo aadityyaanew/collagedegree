@@ -45,10 +45,10 @@ const defaultFeatures = [
 
 export default function FeaturesSection({ features = defaultFeatures }) {
   return (
-    <SectionWrapper className="section-padding bg-white relative">
+    <SectionWrapper className="section-padding bg-[#FAF7F7] border-y border-rose-100/80 relative">
       <div className="container-main">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-crimson-light text-crimson text-xs font-semibold mb-3 border border-crimson/10">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-crimson text-xs font-semibold mb-3 border border-rose-200/70 shadow-2xs">
             <ShieldCheck className="h-4 w-4" />
             <span>Built for Confident Decisions</span>
           </div>
