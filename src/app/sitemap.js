@@ -19,6 +19,7 @@ export default async function sitemap() {
     { path: "/colleges", changeFrequency: "daily", priority: 0.9 },
     { path: "/courses", changeFrequency: "daily", priority: 0.9 },
     { path: "/compare", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/tools", changeFrequency: "weekly", priority: 0.85 },
     { path: "/course-finder", changeFrequency: "weekly", priority: 0.85 },
     { path: "/scholarships", changeFrequency: "weekly", priority: 0.75 },
     { path: "/career-studio", changeFrequency: "weekly", priority: 0.85 },

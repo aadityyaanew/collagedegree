@@ -15,3 +15,4 @@ export { default as CtaSection } from "./CtaSection";
 export { default as ContactSection } from "./ContactSection";
 export { default as DegreeComparisonSection } from "./DegreeComparisonSection";
 export { default as CareerStudioSection } from "./CareerStudioSection";
+export { default as SmartHubSection } from "./SmartHubSection";

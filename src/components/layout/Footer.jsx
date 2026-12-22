@@ -17,6 +17,7 @@ const footerLinks = {
     { label: "NIRF Rankings", href: "/colleges" },
   ],
   resources: [
+    { label: "Smart Hub", href: "/tools" },
     { label: "Blog & Guides", href: "/blog" },
     { label: "Free Counselling", href: "/contact" },
     { label: "Career Studio", href: "/career-studio" },
