@@ -53,6 +53,53 @@ export default function CollegeDetailClient({ initialCollege }) {
   const [college] = useState(initialCollege);
   const [activeSection, setActiveSection] = useState("overview");
 
+  const hasNirf = Boolean(college.nirfRanking);
+  const hasNaac = Boolean(college.naacGrade && String(college.naacGrade).trim());
+  const avgPkgDisplay = formatPackage(college.avgPackage);
+  const highestPkgDisplay = formatPackage(college.highestPackage);
+  const hasAvgPackage = Boolean(college.avgPackage && avgPkgDisplay && avgPkgDisplay !== "N/A");
+  const hasHighestPackage = Boolean(college.highestPackage && highestPkgDisplay && highestPkgDisplay !== "N/A");
+  const validRecruiters = Array.isArray(college.topRecruiters)
+    ? college.topRecruiters.filter((r) => Boolean(String(r || "").trim()))
+    : [];
+  const hasRecruiters = validRecruiters.length > 0;
+  const hasPlacementsSection = hasAvgPackage || hasHighestPackage || hasRecruiters;
+  const hasRankingsSection = hasNirf || hasNaac;
+
+  const quickStats = [
+    hasNirf && {
+      label: "NIRF Rank",
+      value: `#${college.nirfRanking}`,
+      icon: Trophy,
+      color: "text-amber-600",
+    },
+    hasAvgPackage && {
+      label: "Avg Package",
+      value: avgPkgDisplay,
+      icon: IndianRupee,
+      color: "text-emerald-600",
+    },
+    hasHighestPackage && {
+      label: "Highest Pkg",
+      value: highestPkgDisplay,
+      icon: TrendingUp,
+      color: "text-blue-600",
+    },
+  ].filter(Boolean);
+
+  const highlightItems = [
+    college.established && { label: "Established", value: college.established },
+    hasNaac && { label: "NAAC Grade", value: college.naacGrade },
+    hasNirf && { label: "NIRF Ranking", value: `#${college.nirfRanking}` },
+    college.type && { label: "Type", value: college.type },
+  ].filter(Boolean);
+
+  const visibleSections = SECTIONS.filter((s) => {
+    if (s.id === "placements") return hasPlacementsSection;
+    if (s.id === "rankings") return hasRankingsSection;
+    return true;
+  });
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -65,13 +112,13 @@ export default function CollegeDetailClient({ initialCollege }) {
       { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
     );
 
-    SECTIONS.forEach(({ id }) => {
+    visibleSections.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [hasPlacementsSection, hasRankingsSection]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const scrollToSection = (id) => {
     setActiveSection(id);
@@ -206,41 +253,24 @@ export default function CollegeDetailClient({ initialCollege }) {
               </div>
             </div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mt-6 pt-6 border-t border-slate-100">
-              {[
-                {
-                  label: "NIRF Rank",
-                  value: college.nirfRanking ? `#${college.nirfRanking}` : "N/A",
-                  icon: Trophy,
-                  color: "text-amber-600",
-                },
-                {
-                  label: "Avg Package",
-                  value: formatPackage(college.avgPackage),
-                  icon: IndianRupee,
-                  color: "text-emerald-600",
-                },
-                {
-                  label: "Highest Pkg",
-                  value: formatPackage(college.highestPackage),
-                  icon: TrendingUp,
-                  color: "text-blue-600",
-                },
-              ].map((stat) => (
-                <div key={stat.label} className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
-                    <stat.icon className={`h-4 w-4 ${stat.color}`} />
+            {/* Quick Stats (only show stats filled by admin) */}
+            {quickStats.length > 0 && (
+              <div className={`grid grid-cols-2 ${quickStats.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"} gap-4 sm:gap-6 mt-6 pt-6 border-t border-slate-100`}>
+                {quickStats.map((stat) => (
+                  <div key={stat.label} className="flex items-center gap-3">
+                    <div className="h-9 w-9 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
+                      <stat.icon className={`h-4 w-4 ${stat.color}`} />
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500">{stat.label}</p>
+                      <p className="text-sm font-semibold text-navy">
+                        {stat.value}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs text-slate-500">{stat.label}</p>
-                    <p className="text-sm font-semibold text-navy">
-                      {stat.value}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -251,7 +281,7 @@ export default function CollegeDetailClient({ initialCollege }) {
               aria-label="College sections"
               className="flex items-center gap-1 overflow-x-auto no-scrollbar py-2.5"
             >
-              {SECTIONS.map((section) => {
+              {visibleSections.map((section) => {
                 const isActive = activeSection === section.id;
                 return (
                   <button
@@ -289,43 +319,26 @@ export default function CollegeDetailClient({ initialCollege }) {
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
-              <h3 className="text-base font-bold text-navy mb-4">
-                Key Highlights
-              </h3>
-              <div className="grid sm:grid-cols-2 gap-x-8 gap-y-1">
-                {[
-                  {
-                    label: "Established",
-                    value: college.established || "N/A",
-                  },
-                  {
-                    label: "NAAC Grade",
-                    value: college.naacGrade || "Not verified",
-                  },
-                  {
-                    label: "NIRF Ranking",
-                    value: college.nirfRanking
-                      ? `#${college.nirfRanking}`
-                      : "N/A",
-                  },
-                  {
-                    label: "Type",
-                    value: college.type || "University",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-center justify-between py-3 border-b border-slate-100 last:border-0"
-                  >
-                    <span className="text-sm text-slate-500">{item.label}</span>
-                    <span className="text-sm font-semibold text-navy">
-                      {item.value}
-                    </span>
-                  </div>
-                ))}
+            {highlightItems.length > 0 && (
+              <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
+                <h3 className="text-base font-bold text-navy mb-4">
+                  Key Highlights
+                </h3>
+                <div className="grid sm:grid-cols-2 gap-x-8 gap-y-1">
+                  {highlightItems.map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-center justify-between py-3 border-b border-slate-100 last:border-0"
+                    >
+                      <span className="text-sm text-slate-500">{item.label}</span>
+                      <span className="text-sm font-semibold text-navy">
+                        {item.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </section>
 
           {/* Courses & Fees Section */}
@@ -433,80 +446,87 @@ export default function CollegeDetailClient({ initialCollege }) {
             </div>
           </section>
 
-          {/* Placements Section */}
-          <section id="placements" className="scroll-mt-32 space-y-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
-              <h2 className="text-lg sm:text-xl font-bold text-navy mb-5">
-                Placements
-              </h2>
-              <div className="grid sm:grid-cols-2 gap-4 mb-6">
-                {[
-                  {
-                    label: "Average Package",
-                    value: formatPackage(college.avgPackage),
-                  },
-                  {
-                    label: "Highest Package",
-                    value: formatPackage(college.highestPackage),
-                  },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="bg-slate-50 border border-slate-200/80 rounded-xl p-5 text-center"
-                  >
-                    <p className="text-xs text-slate-500 mb-1">{stat.label}</p>
-                    <p className="text-2xl font-bold text-navy">{stat.value}</p>
+          {/* Placements Section (only show when admin has filled placement data) */}
+          {hasPlacementsSection && (
+            <section id="placements" className="scroll-mt-32 space-y-6">
+              <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
+                <h2 className="text-lg sm:text-xl font-bold text-navy mb-5">
+                  Placements
+                </h2>
+                {(hasAvgPackage || hasHighestPackage) && (
+                  <div className={`grid ${hasAvgPackage && hasHighestPackage ? "sm:grid-cols-2" : "sm:grid-cols-1"} gap-4 ${hasRecruiters ? "mb-6" : ""}`}>
+                    {[
+                      hasAvgPackage && {
+                        label: "Average Package",
+                        value: avgPkgDisplay,
+                      },
+                      hasHighestPackage && {
+                        label: "Highest Package",
+                        value: highestPkgDisplay,
+                      },
+                    ]
+                      .filter(Boolean)
+                      .map((stat) => (
+                        <div
+                          key={stat.label}
+                          className="bg-slate-50 border border-slate-200/80 rounded-xl p-5 text-center"
+                        >
+                          <p className="text-xs text-slate-500 mb-1">{stat.label}</p>
+                          <p className="text-2xl font-bold text-navy">{stat.value}</p>
+                        </div>
+                      ))}
                   </div>
-                ))}
-              </div>
+                )}
 
-              <h3 className="text-sm font-bold text-navy mb-3">
-                Top Recruiters
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {college.topRecruiters && college.topRecruiters.length > 0 ? (
-                  college.topRecruiters.map((recruiter) => (
-                    <div
-                      key={recruiter}
-                      className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-navy font-medium"
-                    >
-                      {recruiter}
+                {hasRecruiters && (
+                  <>
+                    <h3 className="text-sm font-bold text-navy mb-3">
+                      Top Recruiters
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {validRecruiters.map((recruiter) => (
+                        <div
+                          key={recruiter}
+                          className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-navy font-medium"
+                        >
+                          {recruiter}
+                        </div>
+                      ))}
                     </div>
-                  ))
-                ) : (
-                  <p className="text-sm text-slate-500">
-                    Prominent recruiters include top MNCs, tech giants, and
-                    consultancy firms.
-                  </p>
+                  </>
                 )}
               </div>
-            </div>
-          </section>
+            </section>
+          )}
 
-          {/* Rankings Section */}
-          <section id="rankings" className="scroll-mt-32">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
-              <h2 className="text-lg sm:text-xl font-bold text-navy mb-4">
-                Rankings &amp; Accreditations
-              </h2>
-              <div className="divide-y divide-slate-100">
-                <div className="flex items-center justify-between py-3.5">
-                  <span className="text-sm text-slate-600">NIRF Ranking</span>
-                  <span className="text-lg font-bold text-navy">
-                    {college.nirfRanking
-                      ? `#${college.nirfRanking}`
-                      : "Ranked in Top Tier"}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between py-3.5">
-                  <span className="text-sm text-slate-600">NAAC Grade</span>
-                  <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200">
-                    {college.naacGrade || "A"}
-                  </Badge>
+          {/* Rankings Section (only show when admin has filled ranking/accreditation data) */}
+          {hasRankingsSection && (
+            <section id="rankings" className="scroll-mt-32">
+              <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
+                <h2 className="text-lg sm:text-xl font-bold text-navy mb-4">
+                  Rankings &amp; Accreditations
+                </h2>
+                <div className="divide-y divide-slate-100">
+                  {hasNirf && (
+                    <div className="flex items-center justify-between py-3.5">
+                      <span className="text-sm text-slate-600">NIRF Ranking</span>
+                      <span className="text-lg font-bold text-navy">
+                        #{college.nirfRanking}
+                      </span>
+                    </div>
+                  )}
+                  {hasNaac && (
+                    <div className="flex items-center justify-between py-3.5">
+                      <span className="text-sm text-slate-600">NAAC Grade</span>
+                      <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200">
+                        {college.naacGrade}
+                      </Badge>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
             </div>
 
             {/* Right Sticky Free Counselling Form */}
