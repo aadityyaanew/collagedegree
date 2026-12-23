@@ -55,8 +55,8 @@ export default function HeroSection() {
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="lg:hidden relative bg-[#FAF7F7] border-b border-slate-200/80 z-10 overflow-x-clip">
         {/* Atmospheric Photo Header */}
-        <div className="relative z-30 bg-[#24070B] px-4 pt-6 pb-11 text-white">
-          <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="relative bg-[#24070B] px-4 pt-6 pb-11 text-white">
+          <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <Image
               src="/hero-campus-bg.jpg"
               alt="Modern Indian university campus architecture"
@@ -71,7 +71,7 @@ export default function HeroSection() {
             />
           </div>
 
-          <div className="relative z-10 space-y-3.5">
+          <div className="relative space-y-3.5">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs px-3 py-1 text-[11px] font-semibold text-rose-100">
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400 shrink-0" />
               <span className="font-bold text-white">4.9/5</span>
@@ -110,7 +110,7 @@ export default function HeroSection() {
         </div>
 
         {/* Overlapping Booking Card & Primary Guide CTA */}
-        <div className="relative z-10 -mt-5 px-3.5 pb-6 space-y-3">
+        <div className="relative z-20 -mt-5 px-3.5 pb-6 space-y-3">
           <div className="rounded-3xl bg-white border border-slate-200/80 shadow-lg shadow-navy/8 p-4">
             <HeroBookingWidget mobileInline />
           </div>
