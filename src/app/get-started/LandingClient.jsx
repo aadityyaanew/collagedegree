@@ -622,7 +622,7 @@ export default function LandingClient({ universities = [] }) {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-crimson mb-2">
               Career Outcomes &amp; Placements
             </p>
-            <h2 className="heading-2 mb-1">Top Recruiters &amp; Hiring Partners</h2>
+            <h2 className="heading-2 mb-1">Leading Industry Recruiters</h2>
             <p className="text-sm text-slate-500">
               Build career-ready skills recognized across leading industries.
             </p>
