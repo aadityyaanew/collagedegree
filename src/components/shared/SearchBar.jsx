@@ -167,7 +167,7 @@ export default function SearchBar({ className = "", variant = "hero" }) {
 
       {/* Rich Dropdown Results */}
       {showResults && query.trim() && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl z-[60] max-h-[65vh] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150">
           {results.length > 0 ? (
             <div className="p-2">
               <div className="px-3 py-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center justify-between">
@@ -184,31 +184,35 @@ export default function SearchBar({ className = "", variant = "hero" }) {
                           : `/courses/${item.id}`
                       }
                       onClick={() => setShowResults(false)}
-                      className="group flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200/70"
+                      className="group flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200/70"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-xl bg-slate-100 flex items-center justify-center text-navy font-bold text-xs group-hover:bg-crimson group-hover:text-white transition-colors shrink-0">
+                      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                        <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-slate-100 flex items-center justify-center text-navy font-bold text-xs group-hover:bg-crimson group-hover:text-white transition-colors shrink-0">
                           {activeTab === "colleges" ? (
-                            <Building2 className="h-5 w-5" />
+                            <Building2 className="h-4 w-4 sm:h-5 sm:w-5" />
                           ) : (
-                            <BookOpen className="h-5 w-5" />
+                            <BookOpen className="h-4 w-4 sm:h-5 sm:w-5" />
                           )}
                         </div>
-                        <div>
-                          <p className="text-sm font-semibold text-navy group-hover:text-crimson transition-colors">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-semibold text-navy group-hover:text-crimson transition-colors truncate">
                             {item.name || item.shortName}
                           </p>
-                          <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-500">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5 text-xs text-slate-500">
                             {activeTab === "colleges" && (
                               <>
-                                <span>{item.location?.city}, {item.location?.state}</span>
+                                {(item.location?.city || item.location?.state) && (
+                                  <span className="truncate max-w-full">
+                                    {[item.location?.city, item.location?.state].filter(Boolean).join(", ")}
+                                  </span>
+                                )}
                                 {item.nirfRanking && (
-                                  <span className="inline-flex items-center px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 font-semibold text-[10px] border border-amber-200">
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold text-[10px] border border-amber-200 whitespace-nowrap">
                                     NIRF #{item.nirfRanking}
                                   </span>
                                 )}
                                 {item.avgPackage && (
-                                  <span className="text-emerald-600 font-semibold text-[11px]">
+                                  <span className="text-emerald-600 font-semibold text-[11px] whitespace-nowrap">
                                     Avg: {item.avgPackage} LPA
                                   </span>
                                 )}
@@ -220,7 +224,7 @@ export default function SearchBar({ className = "", variant = "hero" }) {
                                 <span>&middot;</span>
                                 <span>{item.duration}</span>
                                 {item.averageStartingSalary && (
-                                  <span className="text-emerald-600 font-semibold text-[11px]">
+                                  <span className="text-emerald-600 font-semibold text-[11px] whitespace-nowrap">
                                     Avg: {item.averageStartingSalary}
                                   </span>
                                 )}
@@ -229,7 +233,7 @@ export default function SearchBar({ className = "", variant = "hero" }) {
                           </div>
                         </div>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-crimson group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+                      <ArrowRight className="h-4 w-4 text-slate-300 group-hover:text-crimson group-hover:translate-x-0.5 transition-all shrink-0" />
                     </Link>
                   </li>
                 ))}

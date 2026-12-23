@@ -55,19 +55,21 @@ export default function HeroSection() {
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="lg:hidden relative bg-[#FAF7F7] border-b border-slate-200/80 z-10 overflow-x-clip">
         {/* Atmospheric Photo Header */}
-        <div className="relative overflow-hidden bg-[#24070B] px-4 pt-6 pb-11 text-white">
-          <Image
-            src="/hero-campus-bg.jpg"
-            alt="Modern Indian university campus architecture"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-55"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#1B0507]/85 via-[#2B070B]/80 to-[#1B0507]/95"
-          />
+        <div className="relative z-30 bg-[#24070B] px-4 pt-6 pb-11 text-white">
+          <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+            <Image
+              src="/hero-campus-bg.jpg"
+              alt="Modern Indian university campus architecture"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-55"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-[#1B0507]/85 via-[#2B070B]/80 to-[#1B0507]/95"
+            />
+          </div>
 
           <div className="relative z-10 space-y-3.5">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs px-3 py-1 text-[11px] font-semibold text-rose-100">
@@ -89,7 +91,7 @@ export default function HeroSection() {
               side by side before you apply.
             </p>
 
-            <div className="pt-1 text-navy">
+            <div className="relative z-40 pt-1 text-navy">
               <SearchBar variant="hero" />
             </div>
 
@@ -108,7 +110,7 @@ export default function HeroSection() {
         </div>
 
         {/* Overlapping Booking Card & Primary Guide CTA */}
-        <div className="relative z-20 -mt-5 px-3.5 pb-6 space-y-3">
+        <div className="relative z-10 -mt-5 px-3.5 pb-6 space-y-3">
           <div className="rounded-3xl bg-white border border-slate-200/80 shadow-lg shadow-navy/8 p-4">
             <HeroBookingWidget mobileInline />
           </div>
@@ -126,34 +128,30 @@ export default function HeroSection() {
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           DESKTOP LAYOUT (lg+)
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="hidden lg:flex flex-col relative overflow-hidden bg-[#1D0508] text-white z-10">
-        {/* Subtle Ken Burns Animated Editorial Campus Background */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ scale: 1 }}
-          animate={{ scale: 1.06 }}
-          transition={{ duration: 24, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
-          className="absolute inset-0 pointer-events-none"
-        >
-          <Image
-            src="/hero-campus-bg.jpg"
-            alt="Modern Indian university campus atrium and library"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </motion.div>
+      <section className="hidden lg:flex flex-col relative overflow-x-clip bg-[#1D0508] text-white z-20">
+        {/* Background Layer (clipped independently so search dropdown can overflow cleanly) */}
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+          {/* Subtle Ken Burns Animated Editorial Campus Background */}
+          <motion.div
+            initial={{ scale: 1 }}
+            animate={{ scale: 1.06 }}
+            transition={{ duration: 24, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
+            className="absolute inset-0"
+          >
+            <Image
+              src="/hero-campus-bg.jpg"
+              alt="Modern Indian university campus atrium and library"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
 
-        {/* Rich Brand Scrim for Effortless Text Contrast */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1A0406]/95 via-[#2C080E]/82 to-[#0F172A]/62 pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1A0406]/85 via-transparent to-[#1A0406]/35 pointer-events-none"
-        />
+          {/* Rich Brand Scrim for Effortless Text Contrast */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1A0406]/95 via-[#2C080E]/82 to-[#0F172A]/62" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A0406]/85 via-transparent to-[#1A0406]/35" />
+        </div>
 
         {/* Main Above-the-Fold Content */}
         <div className="container-main relative z-10 py-10 xl:py-14">
@@ -221,7 +219,7 @@ export default function HeroSection() {
               <motion.div
                 variants={fadeUp}
                 custom={3}
-                className="mb-4 max-w-xl text-navy"
+                className="relative z-40 mb-4 max-w-xl text-navy"
               >
                 <SearchBar variant="hero" />
               </motion.div>
