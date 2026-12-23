@@ -21,18 +21,24 @@ import Course from "@/models/Course";
 import ExecutiveProgram from "@/models/ExecutiveProgram";
 import Mentor from "@/models/Mentor";
 import { getSeoOverride, buildPageMetadata } from "@/lib/seo";
+import { getFaqSchema } from "@/lib/schema";
+import { HOME_FAQS } from "@/components/home/FaqSection";
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function generateMetadata() {
   const override = await getSeoOverride("/");
-  return buildPageMetadata({
+  const base = buildPageMetadata({
     path: "/",
-    defaultTitle: "Compare Online Universities in India – Fees, Courses & Admissions",
+    defaultTitle: "Compare Degree — Compare Online Universities & Fees in India",
     defaultDescription:
-      "Compare online universities and degree programmes in India. Explore MBA, BBA, BCA, MCA and more. Check fees, eligibility, approvals and university details before applying.",
+      "Compare Degree helps you compare UGC-DEB approved online universities in India side by side. Check MBA, BBA, BCA, MCA fees, eligibility, placements & approvals.",
     defaultKeywords: [
+      "compare degree",
+      "comparedegree",
+      "compare degree online",
+      "compare degree India",
       "compare online universities in India",
       "online degree comparison India",
       "online MBA India fees",
@@ -43,6 +49,15 @@ export async function generateMetadata() {
     defaultImage: "/heroimg.jpeg",
     override,
   });
+
+  return {
+    ...base,
+    title: {
+      absolute: override?.seoTitle
+        ? base.title
+        : "Compare Degree — Compare Online Universities & Fees in India",
+    },
+  };
 }
 
 export default async function HomePage() {
@@ -76,8 +91,16 @@ export default async function HomePage() {
     console.error("Failed to fetch homepage data:", error);
   }
 
+  const faqSchema = getFaqSchema(HOME_FAQS);
+
   return (
     <>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <Navbar />
       <main className="flex-1 w-full">
         <HeroSection />

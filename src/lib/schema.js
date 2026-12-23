@@ -14,6 +14,7 @@ export function getOrganizationSchema() {
     '@type': 'EducationalOrganization',
     '@id': `${SITE_URL}/#organization`,
     name: 'Compare Degree',
+    alternateName: ['CompareDegree', 'CompareDegree.com', 'compare degree'],
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
@@ -21,7 +22,17 @@ export function getOrganizationSchema() {
       caption: 'Compare Degree Logo',
     },
     description:
-      "India's premier college and course comparison portal. Compare fees, NIRF rankings, placements, and cutoffs side-by-side.",
+      "Compare Degree is India's premier online university and degree comparison platform. Compare fees, UGC-DEB approvals, NAAC grades, NIRF rankings, and placements side by side.",
+    knowsAbout: [
+      'Compare Degree',
+      'Online Universities in India',
+      'Online MBA',
+      'Online BBA',
+      'Online BCA',
+      'Online MCA',
+      'UGC-DEB Approved Universities',
+      'College Fee Comparison',
+    ],
     email: 'info@comparedegree.com',
     telephone: '+91 8377959878',
     address: {
@@ -46,7 +57,7 @@ export function getWebSiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: 'Compare Degree',
-    alternateName: 'CompareDegree',
+    alternateName: ['CompareDegree', 'CompareDegree.com', 'compare degree'],
     url: SITE_URL,
     description:
       'Compare colleges, courses, fees, placements, rankings, and reviews side by side.',
@@ -256,6 +267,30 @@ export function getComparisonSchema({ title, description, url, collegeA, college
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
+  };
+}
+
+/**
+ * FAQPage Schema for rich results (must match visible FAQ content verbatim)
+ */
+export function getFaqSchema(faqs = []) {
+  const items = (Array.isArray(faqs) ? faqs : [])
+    .filter((f) => f?.question && f?.answer)
+    .map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    }));
+
+  if (items.length === 0) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items,
   };
 }
 

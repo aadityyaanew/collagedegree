@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import SectionWrapper from "@/components/shared/SectionWrapper";
 
-const faqs = [
+export const HOME_FAQS = [
   {
     question: "How does Compare Degree help me choose the right university?",
     answer:
@@ -87,7 +87,7 @@ export default function FaqSection() {
         </div>
 
         <div className="max-w-3xl mx-auto space-y-3">
-          {faqs.map((item, idx) => {
+          {HOME_FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
