@@ -42,7 +42,13 @@ export async function POST(request) {
       );
     }
 
-    const resolvedAnswersSummary = answersSummary || {};
+    const pageUrl = String(
+      body.pageUrl || request.headers.get("referer") || ""
+    ).trim();
+    const resolvedAnswersSummary = {
+      ...(answersSummary || {}),
+      ...(pageUrl ? { pageUrl } : {}),
+    };
     const lead = new Lead({
       name: name.trim(),
       phone: phone.trim(),

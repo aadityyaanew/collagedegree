@@ -33,11 +33,15 @@ function buildCmsNotes(lead) {
  * Server-side sync helper to forward CompareDegree leads to the CMS CRM.
  * Never throws so a temporary CMS outage does not break public lead forms.
  */
-export async function syncLeadToCms(lead) {
+export async function syncLeadToCms(lead, options = {}) {
   const cmsBaseUrl = (process.env.CMS_API_URL || "https://cms.comparedegree.com").replace(/\/+$/, "");
   const webhookSecret = process.env.CMS_WEBHOOK_SECRET || "";
+  const siteBaseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://comparedegree.com").replace(/\/+$/, "");
 
   const plain = typeof lead?.toObject === "function" ? lead.toObject() : lead;
+  const resolvedPageUrl = String(
+    options.pageUrl || plain?.answersSummary?.pageUrl || plain?.pageUrl || siteBaseUrl
+  ).trim();
 
   const payload = {
     externalId: lead._id ? String(lead._id) : undefined,
@@ -45,7 +49,7 @@ export async function syncLeadToCms(lead) {
     mobile: lead.phone,
     email: lead.email || "",
     course: lead.preferredCourse || (lead.targetRole ? `Career Studio - ${lead.targetRole}` : "General Counselling"),
-    college: lead.answersSummary?.university || "",
+    college: lead.answersSummary?.university || lead.answersSummary?.college || "",
     city: lead.city || "",
     state: lead.state || "",
     education: lead.education || lead.currentQualification || "",
@@ -55,6 +59,7 @@ export async function syncLeadToCms(lead) {
     budget: lead.budget || "",
     source: "comparedegree portel",
     originalSource: lead.source || (lead.targetRole || lead.currentQualification ? "Career Studio Signup" : "Website Lead Form"),
+    pageUrl: resolvedPageUrl,
     status: "New Lead",
     notes: buildCmsNotes({
       ...plain,
