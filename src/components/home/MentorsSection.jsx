@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import SectionWrapper from "@/components/shared/SectionWrapper";
 import MobileRollerCarousel from "@/components/shared/MobileRollerCarousel";
+import { identifyVisitor } from "@/components/shared/VisitorTracker";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -272,6 +273,10 @@ export default function MentorsSection({ initialMentors = [] }) {
         return;
       }
 
+      identifyVisitor({
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+      });
       setSubmittedByMentor((prev) => ({ ...prev, [submittingKey]: true }));
       setFormsByMentor((prev) => ({
         ...prev,

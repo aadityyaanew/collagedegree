@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Loader2, Headphones, ShieldCheck, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { identifyVisitor } from "@/components/shared/VisitorTracker";
 
 const DEFAULT_COURSES = [
   "MBA",
@@ -79,6 +80,10 @@ export default function CourseCounsellingForm({
         return;
       }
 
+      identifyVisitor({
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+      });
       setSubmitted(true);
     } catch {
       setError("Network error. Please try again.");

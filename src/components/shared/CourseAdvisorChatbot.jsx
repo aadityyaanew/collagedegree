@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { identifyVisitor } from "@/components/shared/VisitorTracker";
 import {
   Bot,
   X,
@@ -108,7 +109,7 @@ export default function CourseAdvisorChatbot() {
       addMessage("user", val);
       setSubmitting(true);
       try {
-        await fetch("/api/counselling", {
+        const res = await fetch("/api/counselling", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -124,6 +125,9 @@ export default function CourseAdvisorChatbot() {
             },
           }),
         });
+        if (res.ok) {
+          identifyVisitor({ phone: val });
+        }
         setAnswers((prev) => ({ ...prev, phone: val }));
         setStep("done");
         addMessage(

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { identifyVisitor } from "@/components/shared/VisitorTracker";
 import {
   Phone,
   CheckCircle2,
@@ -184,6 +185,10 @@ export default function LandingClient({ universities = [] }) {
         setError(data.error || "Could not submit. Please try again.");
         return;
       }
+      identifyVisitor({
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+      });
       setSubmitted(true);
     } catch {
       setError("Network error. Please try again.");

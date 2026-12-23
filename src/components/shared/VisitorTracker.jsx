@@ -188,7 +188,6 @@ export default function VisitorTracker() {
     const queryString = searchParams?.toString() || "";
     const routeKey = `${pathname}?${queryString}`;
     if (lastSentRef.current === routeKey) return;
-    lastSentRef.current = routeKey;
 
     const visitorId = getOrCreateVisitorId();
     const { sessionId, isNewSession } = getOrCreateSession();
@@ -197,6 +196,7 @@ export default function VisitorTracker() {
 
     // Small delay lets Next.js update document.title for the new route
     const timer = setTimeout(() => {
+      lastSentRef.current = routeKey;
       const payload = {
         visitorId,
         sessionId,
