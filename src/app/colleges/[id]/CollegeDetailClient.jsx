@@ -283,7 +283,7 @@ export default function CollegeDetailClient({ initialCollege }) {
               <h2 className="text-lg sm:text-xl font-bold text-navy mb-3">
                 Overview — About {college.shortName}
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">
                 {college.about ||
                   `${college.name} is a leading higher education institution offering accredited programs with modern campus infrastructure, strong placement track records, and distinguished faculty.`}
               </p>
@@ -301,7 +301,7 @@ export default function CollegeDetailClient({ initialCollege }) {
                   },
                   {
                     label: "NAAC Grade",
-                    value: college.naacGrade || "A",
+                    value: college.naacGrade || "Not verified",
                   },
                   {
                     label: "NIRF Ranking",
@@ -329,7 +329,52 @@ export default function CollegeDetailClient({ initialCollege }) {
           </section>
 
           {/* Courses & Fees Section */}
-          <section id="courses-fees" className="scroll-mt-32">
+          <section id="courses-fees" className="scroll-mt-32 space-y-6">
+            {Array.isArray(college.onlinePrograms) && college.onlinePrograms.length > 0 && (
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h2 className="text-lg sm:text-xl font-bold text-navy">
+                      Online (OL) Programmes Listed
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                      {college.onlinePrograms.length} online degree programme
+                      {college.onlinePrograms.length === 1 ? "" : "s"} listed for{" "}
+                      {college.shortName || college.name}.
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
+                    Online (OL)
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {college.onlinePrograms.map((prog, idx) => {
+                    const isUG = String(prog.level || "").toUpperCase() === "UG";
+                    return (
+                      <div
+                        key={`${prog.name}-${prog.level}-${idx}`}
+                        className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/85 bg-slate-50/50 hover:bg-white hover:border-crimson/30 transition-colors p-3.5"
+                      >
+                        <p className="text-xs sm:text-sm font-semibold text-navy leading-snug">
+                          {prog.name}
+                        </p>
+                        <span
+                          className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                            isUG
+                              ? "bg-blue-50 text-blue-700 border-blue-200"
+                              : "bg-rose-50 text-crimson border-rose-200"
+                          }`}
+                        >
+                          {prog.level || "OL"}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
               <div className="px-6 py-5 border-b border-slate-100">
                 <h2 className="text-lg sm:text-xl font-bold text-navy">

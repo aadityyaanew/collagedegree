@@ -17,6 +17,13 @@ const collegeSchema = new mongoose.Schema(
     avgPackage: { type: Number },
     highestPackage: { type: Number },
     coursesOffered: [{ type: String }],
+    onlinePrograms: [
+      {
+        name: { type: String },
+        level: { type: String },
+        mode: { type: String },
+      },
+    ],
     logo: { type: String },
     campus: { type: String },
     about: { type: String },

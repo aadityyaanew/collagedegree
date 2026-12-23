@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Karunya Institute of Technology and Sciences Campus Banner">
+  <defs>
+    <linearGradient id="bn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B070B"/>
+      <stop offset="55%" stop-color="#6B1D2A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bn)"/>
+  <rect width="1200" height="420" fill="url(#grid)"/>
+  <!-- Architectural silhouette -->
+  <g fill="#FFFFFF" fill-opacity="0.06">
+    <rect x="810" y="140" width="320" height="280" rx="4"/>
+    <polygon points="970,70 790,145 1150,145"/>
+    <rect x="845" y="175" width="24" height="245"/>
+    <rect x="900" y="175" width="24" height="245"/>
+    <rect x="955" y="175" width="24" height="245"/>
+    <rect x="1010" y="175" width="24" height="245"/>
+    <rect x="1065" y="175" width="24" height="245"/>
+  </g>
+  <circle cx="1040" cy="80" r="170" fill="#EAB308" fill-opacity="0.12"/>
+  <text x="64" y="140" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2.4" fill="#EAB308">DEEMED UNIVERSITY</text>
+  <text x="64" y="210" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="42" font-weight="800" fill="#FFFFFF">Karunya Institute of Technology and Sciences</text>
+  <text x="64" y="262" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="22" font-weight="500" fill="#F8FAFC" fill-opacity="0.82">Tamil Nadu, India · UGC-DEB Online (OL) Programmes</text>
+  <rect x="64" y="295" width="96" height="4" rx="2" fill="#EAB308"/>
+</svg>
